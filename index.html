@@ -552,4 +552,334 @@
               <option value="Contemporânea" data-prof="Profª Bárbara Lobato" data-mod="Dança Contemporânea">Contemporânea (Profª Bárbara Lobato)</option>
               <option value="Ballet Infantil" data-prof="Profª Rayssa Sagica" data-mod="Ballet Infantil">Ballet Infantil (Profª Rayssa Sagica)</option>
               <option value="Neoclássico" data-prof="Profª Yasmin Braga" data-mod="Neoclássico">Neoclássico (Profª Yasmin Braga)</option>
-              <option value="Ballet Clássico" data-prof="Profª Yasmin Braga" data-mod="Ballet Clássico">Ballet Clássico (Profª Yas
+              <option value="Ballet Clássico" data-prof="Profª Yasmin Braga" data-mod="Ballet Clássico">Ballet Clássico (Profª Yasmin Braga)</option>
+            </select>
+            <div id="sugestaoTurma" class="sugestao-idade">Preencha a data de nascimento para sugestão de turma.</div>
+          </div>
+
+          <div class="campo">
+            <label for="professora">Professora da 1ª turma *</label>
+            <select id="professora" required>
+              <option value="">Selecione a professora...</option>
+              <option value="Profª Bárbara Lobato">Profª Bárbara Lobato</option>
+              <option value="Profª Rayssa Sagica">Profª Rayssa Sagica</option>
+              <option value="Profª Yasmin Braga">Profª Yasmin Braga</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="modalidadeProfessora">Modalidade da 1ª turma *</label>
+            <input id="modalidadeProfessora" type="text" readonly required placeholder="Definida pela 1ª turma" />
+          </div>
+        </div>
+
+        <div id="blocoSegundaModalidade" class="grade-3 campo-oculto">
+          <div class="campo">
+            <label for="turmaSecundaria">2ª Turma / Modalidade *</label>
+            <select id="turmaSecundaria">
+              <option value="">Selecione a 2ª turma...</option>
+              <option value="Baby Class" data-prof="Profª Bárbara Lobato" data-mod="Baby Class">Baby Class (Profª Bárbara Lobato)</option>
+              <option value="Contemporânea" data-prof="Profª Bárbara Lobato" data-mod="Dança Contemporânea">Contemporânea (Profª Bárbara Lobato)</option>
+              <option value="Ballet Infantil" data-prof="Profª Rayssa Sagica" data-mod="Ballet Infantil">Ballet Infantil (Profª Rayssa Sagica)</option>
+              <option value="Neoclássico" data-prof="Profª Yasmin Braga" data-mod="Neoclássico">Neoclássico (Profª Yasmin Braga)</option>
+              <option value="Ballet Clássico" data-prof="Profª Yasmin Braga" data-mod="Ballet Clássico">Ballet Clássico (Profª Yasmin Braga)</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="professoraSecundaria">Professora da 2ª turma *</label>
+            <select id="professoraSecundaria">
+              <option value="">Selecione a professora...</option>
+              <option value="Profª Bárbara Lobato">Profª Bárbara Lobato</option>
+              <option value="Profª Rayssa Sagica">Profª Rayssa Sagica</option>
+              <option value="Profª Yasmin Braga">Profª Yasmin Braga</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="modalidadeSecundaria">Modalidade da 2ª turma</label>
+            <input id="modalidadeSecundaria" type="text" readonly placeholder="Definida pela 2ª turma" />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="observacoes">Observações (saúde, alergias, horários ou dúvidas)</label>
+          <textarea id="observacoes" rows="3" placeholder="Opcional"></textarea>
+        </div>
+
+        <div class="resumo-box" id="resumoCalculo">
+          <div class="resumo-linha">
+            <span>Aluno(a) / Idade:</span>
+            <strong id="labelAlunoIdade">—</strong>
+          </div>
+          <div class="resumo-linha">
+            <span>Turma(s) e Professora(s):</span>
+            <strong id="labelProfTurma">—</strong>
+          </div>
+          <div class="resumo-linha">
+            <span>Vencimento mensal:</span>
+            <strong>Todo dia 5 (Janeiro a Dezembro)</strong>
+          </div>
+          <div class="resumo-linha">
+            <span>Faixa de vigência:</span>
+            <strong id="labelVigencia">Até 20/12/2026</strong>
+          </div>
+          <div class="resumo-linha">
+            <span>Modalidades selecionadas:</span>
+            <strong id="labelModalidades">1 modalidade</strong>
+          </div>
+          <div class="resumo-linha resumo-total">
+            <span>Mensalidade estimada (2027):</span>
+            <span id="valorMensalidade">R$ 120,00</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primario">
+          Registrar e Preparar Envio para a Profª Bárbara Lobato
+        </button>
+
+        <div id="avisoSucesso" class="aviso-ok">
+          Pré-inscrição registrada neste aparelho! Se o WhatsApp não abrir automaticamente, use o botão abaixo para copiar o resumo.
+          <button type="button" id="btnCopiarResumo" class="btn btn-secundario">Copiar resumo da inscrição</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="painelSecretaria" class="card painel-secretaria">
+      <h2>Secretaria — Pagamentos por Turma (Dia 5 • Jan a Dez)</h2>
+      <div id="areaLoginSecretaria">
+        <div class="campo">
+          <label for="senhaSecretaria">Senha da secretaria</label>
+          <input id="senhaSecretaria" type="password" placeholder="Digite a senha" />
+        </div>
+        <button type="button" id="btnEntrarSecretaria" class="btn btn-primario">Entrar na Secretaria</button>
+      </div>
+
+      <div id="conteudoSecretaria" style="display: none;">
+        <div class="grade-4">
+          <div class="box-metrica">
+            <strong>Alunos na seleção</strong>
+            <div class="valor-metrica" id="metricaTotalAlunos">0</div>
+          </div>
+          <div class="box-metrica">
+            <strong>Pagos no mês</strong>
+            <div class="valor-metrica" id="metricaPagos">0</div>
+          </div>
+          <div class="box-metrica">
+            <strong>Pendentes no mês</strong>
+            <div class="valor-metrica" id="metricaPendentes">0</div>
+          </div>
+          <div class="box-metrica">
+            <strong>Recebido no mês</strong>
+            <div class="valor-metrica" id="metricaValorRecebido">R$ 0,00</div>
+          </div>
+        </div>
+
+        <h3>Área de Pagamentos por Turma (Clique na turma para ver e cobrar)</h3>
+        <div id="abasTurmas" class="abas-turmas"></div>
+        <div id="resumoPorTurma" class="grade-turmas"></div>
+
+        <div id="painelTurmaAcao" class="painel-turma-acao">
+          <div>
+            <strong id="tituloTurmaSelecionada">Todas as turmas</strong>
+            <div id="detalheTurmaSelecionada" style="font-size:0.86rem;color:var(--texto-suave);">
+              Mês: Janeiro (dia 5)
+            </div>
+          </div>
+          <div class="acoes-item" style="margin-top:0;">
+            <button type="button" id="btnMarcarTurmaMesPago" class="btn btn-pago btn-pequeno">
+              Marcar turma como Paga no mês
+            </button>
+            <button type="button" id="btnCopiarRelatorioMes" class="btn btn-secundario btn-pequeno" style="margin-top:0;">
+              Copiar resumo da turma/mês
+            </button>
+          </div>
+        </div>
+
+        <div class="barra-acoes-admin">
+          <div class="campo" style="flex: 1; min-width: 170px; margin-bottom: 0;">
+            <label for="mesReferenciaAdmin">Mês (Venc. dia 5)</label>
+            <select id="mesReferenciaAdmin">
+              <option value="jan">Janeiro (dia 5)</option>
+              <option value="fev">Fevereiro (dia 5)</option>
+              <option value="mar">Março (dia 5)</option>
+              <option value="abr">Abril (dia 5)</option>
+              <option value="mai">Maio (dia 5)</option>
+              <option value="jun">Junho (dia 5)</option>
+              <option value="jul">Julho (dia 5)</option>
+              <option value="ago">Agosto (dia 5)</option>
+              <option value="set">Setembro (dia 5)</option>
+              <option value="out">Outubro (dia 5)</option>
+              <option value="nov">Novembro (dia 5)</option>
+              <option value="dez">Dezembro (dia 5)</option>
+            </select>
+          </div>
+          <div class="campo" style="flex: 1; min-width: 170px; margin-bottom: 0;">
+            <label for="filtroStatusPagamento">Status no mês</label>
+            <select id="filtroStatusPagamento">
+              <option value="todos">Todos os status</option>
+              <option value="Pendente">Apenas Pendentes</option>
+              <option value="Pago">Apenas Pagos</option>
+            </select>
+          </div>
+          <div class="campo" style="flex: 1; min-width: 170px; margin-bottom: 0;">
+            <label for="buscaAlunoAdmin">Buscar aluno(a)</label>
+            <input id="buscaAlunoAdmin" type="text" placeholder="Nome do aluno(a)..." />
+          </div>
+        </div>
+
+        <div class="barra-acoes-admin">
+          <button type="button" id="btnAdicionarManual" class="btn btn-secundario btn-pequeno">+ Adicionar aluno manualmente</button>
+          <button type="button" id="btnExportarBackup" class="btn btn-secundario btn-pequeno">Exportar backup (JSON)</button>
+          <button type="button" id="btnImportarBackup" class="btn btn-secundario btn-pequeno">Importar backup</button>
+          <button type="button" id="btnLimparInscricoes" class="btn btn-secundario btn-pequeno">Limpar registros locais</button>
+          <input id="inputArquivoBackup" type="file" accept=".json,application/json" style="display:none;" />
+        </div>
+
+        <div id="listaInscricoes" class="lista-inscricoes"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Studio Degagé Dance • Vencimento todo dia 5 (Janeiro a Dezembro) • Condições promocionais até 20/12/2026
+  </footer>
+
+  <script>
+    const SENHA_ADMIN = "degage2027";
+    const WHATSAPP_BARBARA = "5591999999999";
+    const STORAGE_KEY = "studio_degage_2027_inscricoes";
+
+    const MESES_2027 = [
+      { chave: "jan", rotulo: "Jan", nome: "Janeiro" },
+      { chave: "fev", rotulo: "Fev", nome: "Fevereiro" },
+      { chave: "mar", rotulo: "Mar", nome: "Março" },
+      { chave: "abr", rotulo: "Abr", nome: "Abril" },
+      { chave: "mai", rotulo: "Mai", nome: "Maio" },
+      { chave: "jun", rotulo: "Jun", nome: "Junho" },
+      { chave: "jul", rotulo: "Jul", nome: "Julho" },
+      { chave: "ago", rotulo: "Ago", nome: "Agosto" },
+      { chave: "set", rotulo: "Set", nome: "Setembro" },
+      { chave: "out", rotulo: "Out", nome: "Outubro" },
+      { chave: "nov", rotulo: "Nov", nome: "Novembro" },
+      { chave: "dez", rotulo: "Dez", nome: "Dezembro" }
+    ];
+
+    const TURMAS_CADASTRO = [
+      { nome: "Baby Class", prof: "Profª Bárbara Lobato" },
+      { nome: "Contemporânea", prof: "Profª Bárbara Lobato" },
+      { nome: "Ballet Infantil", prof: "Profª Rayssa Sagica" },
+      { nome: "Neoclássico", prof: "Profª Yasmin Braga" },
+      { nome: "Ballet Clássico", prof: "Profª Yasmin Braga" }
+    ];
+
+    const form = document.getElementById("formInscricao");
+    const nomeAlunoInput = document.getElementById("nomeAluno");
+    const dataNascInput = document.getElementById("dataNascimento");
+    const idadeCalculadaInput = document.getElementById("idadeCalculada");
+    const sugestaoTurmaEl = document.getElementById("sugestaoTurma");
+
+    const qtdSelect = document.getElementById("qtdModalidades");
+    const dataRefInput = document.getElementById("dataReferencia");
+
+    const professoraSelect = document.getElementById("professora");
+    const turmaSelect = document.getElementById("turma");
+    const modalidadeInput = document.getElementById("modalidadeProfessora");
+
+    const blocoSegundaModalidade = document.getElementById("blocoSegundaModalidade");
+    const turmaSecundariaSelect = document.getElementById("turmaSecundaria");
+    const professoraSecundariaSelect = document.getElementById("professoraSecundaria");
+    const modalidadeSecundariaInput = document.getElementById("modalidadeSecundaria");
+
+    const labelAlunoIdade = document.getElementById("labelAlunoIdade");
+    const labelProfTurma = document.getElementById("labelProfTurma");
+    const labelVigencia = document.getElementById("labelVigencia");
+    const labelModalidades = document.getElementById("labelModalidades");
+    const valorMensalidade = document.getElementById("valorMensalidade");
+
+    const avisoSucesso = document.getElementById("avisoSucesso");
+    const btnCopiarResumo = document.getElementById("btnCopiarResumo");
+
+    const painelSecretaria = document.getElementById("painelSecretaria");
+    const areaLoginSecretaria = document.getElementById("areaLoginSecretaria");
+    const conteudoSecretaria = document.getElementById("conteudoSecretaria");
+    const senhaInput = document.getElementById("senhaSecretaria");
+    const btnEntrarSecretaria = document.getElementById("btnEntrarSecretaria");
+    const btnLimparInscricoes = document.getElementById("btnLimparInscricoes");
+    const btnAdicionarManual = document.getElementById("btnAdicionarManual");
+    const btnExportarBackup = document.getElementById("btnExportarBackup");
+    const btnImportarBackup = document.getElementById("btnImportarBackup");
+    const inputArquivoBackup = document.getElementById("inputArquivoBackup");
+    const btnCopiarRelatorioMes = document.getElementById("btnCopiarRelatorioMes");
+    const btnMarcarTurmaMesPago = document.getElementById("btnMarcarTurmaMesPago");
+
+    const abasTurmasEl = document.getElementById("abasTurmas");
+    const resumoPorTurma = document.getElementById("resumoPorTurma");
+    const tituloTurmaSelecionada = document.getElementById("tituloTurmaSelecionada");
+    const detalheTurmaSelecionada = document.getElementById("detalheTurmaSelecionada");
+    const mesReferenciaAdmin = document.getElementById("mesReferenciaAdmin");
+    const filtroStatusPagamento = document.getElementById("filtroStatusPagamento");
+    const buscaAlunoAdmin = document.getElementById("buscaAlunoAdmin");
+
+    const metricaTotalAlunos = document.getElementById("metricaTotalAlunos");
+    const metricaPagos = document.getElementById("metricaPagos");
+    const metricaPendentes = document.getElementById("metricaPendentes");
+    const metricaValorRecebido = document.getElementById("metricaValorRecebido");
+    const listaInscricoes = document.getElementById("listaInscricoes");
+
+    let turmaSelecionadaAdmin = "todas";
+    let ultimoResumoTexto = "";
+    let cliquesSecretos = 0;
+
+    function hojeISO() {
+      const agora = new Date();
+      const offset = agora.getTimezoneOffset() * 60000;
+      return new Date(agora.getTime() - offset).toISOString().split("T")[0];
+    }
+
+    dataRefInput.value = hojeISO();
+
+    function formatarMoeda(valorNum) {
+      return `R$ ${Number(valorNum || 0).toFixed(2).replace(".", ",")}`;
+    }
+
+    function criarMapaMesesPadrao(legadoStatus) {
+      const mapa = {};
+      MESES_2027.forEach((m) => {
+        mapa[m.chave] = legadoStatus === "Pago" ? "Pago" : "Pendente";
+      });
+      return mapa;
+    }
+
+    function calcularIdade(dataNascStr) {
+      if (!dataNascStr) return null;
+      const nasc = new Date(dataNascStr + "T00:00:00");
+      if (isNaN(nasc.getTime())) return null;
+      const hoje = new Date();
+      let idade = hoje.getFullYear() - nasc.getFullYear();
+      const m = hoje.getMonth() - nasc.getMonth();
+      if (m < 0 || (m === 0 && hoje.getDate() < nasc.getDate())) {
+        idade--;
+      }
+      return idade >= 0 ? idade : null;
+    }
+
+    function sincronizarSegundaModalidadeVisibilidade() {
+      const ehDuas = qtdSelect.value === "2";
+      blocoSegundaModalidade.classList.toggle("campo-oculto", !ehDuas);
+      turmaSecundariaSelect.required = ehDuas;
+      professoraSecundariaSelect.required = ehDuas;
+      if (!ehDuas) {
+        turmaSecundariaSelect.value = "";
+        professoraSecundariaSelect.value = "";
+        modalidadeSecundariaInput.value = "";
+        delete professoraSecundariaSelect.dataset.manual;
+      }
+    }
+
+    function sincronizarTurmasEProfessoras() {
+      const optTurma1 = turmaSelect.options[turmaSelect.selectedIndex];
+      if (optTurma1 && optTurma1.value) {
+        const prof1 = optTurma1.getAttribute("data-prof");
+        const mod1 = optTurma1.getAttribute("data-mod");
+        if (
