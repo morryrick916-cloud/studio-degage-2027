@@ -17,6 +17,9 @@
       --texto-suave: #634850;
       --branco: #fffdfd;
       --sucesso: #1f6e43;
+      --pendente: #8a4b08;
+      --pendente-bg: #fff4e5;
+      --pago-bg: #e9f7ef;
       --borda: #e2c5cd;
       --sombra: 0 12px 30px rgba(47, 8, 19, 0.12);
     }
@@ -69,7 +72,7 @@
 
     .subtitulo {
       margin: 6px auto 14px;
-      max-width: 640px;
+      max-width: 680px;
       color: var(--blush);
       font-size: 0.98rem;
     }
@@ -86,7 +89,7 @@
     }
 
     .container {
-      max-width: 860px;
+      max-width: 920px;
       margin: -18px auto 48px;
       padding: 0 14px;
     }
@@ -114,7 +117,19 @@
       gap: 14px;
     }
 
-    .box-preco {
+    .grade-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .grade-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .box-preco, .box-prof, .box-metrica {
       background: var(--blush);
       border: 1px solid var(--borda);
       border-left: 4px solid var(--dourado);
@@ -122,10 +137,16 @@
       padding: 14px;
     }
 
-    .box-preco strong {
+    .box-preco strong, .box-prof strong, .box-metrica strong {
       color: var(--bordo);
       display: block;
       margin-bottom: 4px;
+    }
+
+    .valor-metrica {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--bordo-escuro);
     }
 
     .campo {
@@ -150,9 +171,22 @@
       background: #fff;
     }
 
+    input[readonly] {
+      background: #faf0f2;
+      color: var(--bordo);
+      font-weight: 600;
+    }
+
     input:focus, select:focus, textarea:focus {
       outline: 2px solid var(--dourado);
       border-color: var(--bordo);
+    }
+
+    .sugestao-idade {
+      font-size: 0.84rem;
+      color: var(--bordo-claro);
+      margin-top: 5px;
+      font-weight: 600;
     }
 
     .resumo-box {
@@ -195,6 +229,13 @@
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
+    .btn-pequeno {
+      width: auto;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      border-radius: 9px;
+    }
+
     .btn:active {
       transform: scale(0.99);
     }
@@ -210,6 +251,16 @@
       color: var(--bordo);
       border: 1px solid var(--bordo-claro);
       margin-top: 10px;
+    }
+
+    .btn-pago {
+      background: var(--sucesso);
+      color: #fff;
+    }
+
+    .btn-pendente {
+      background: var(--pendente);
+      color: #fff;
     }
 
     .aviso-ok {
@@ -232,6 +283,13 @@
       display: block;
     }
 
+    .barra-acoes-admin {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
     .lista-inscricoes {
       display: grid;
       gap: 10px;
@@ -244,6 +302,42 @@
       border-radius: 10px;
       padding: 12px;
       font-size: 0.9rem;
+    }
+
+    .topo-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-pago {
+      background: var(--pago-bg);
+      color: var(--sucesso);
+      border: 1px solid #9fd3b5;
+    }
+
+    .badge-pendente {
+      background: var(--pendente-bg);
+      color: var(--pendente);
+      border: 1px solid #f0c98a;
+    }
+
+    .acoes-item {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     .rodape {
@@ -282,7 +376,28 @@
     </section>
 
     <section class="card">
-      <h2>Ficha de Pré-Inscrição do Aluno (Responsável)</h2>
+      <h2>Equipe Docente, Modalidades e Turmas (2027)</h2>
+      <div class="grade-3">
+        <div class="box-prof">
+          <strong>Profª Bárbara Lobato</strong>
+          <div>Modalidades: Ballet Clássico e turmas formativas</div>
+          <div>Turmas: Baby Class, Infantil, Neoclássico e Adulto</div>
+        </div>
+        <div class="box-prof">
+          <strong>Profª Rayssa Sagica</strong>
+          <div>Modalidades: Ballet Clássico e Contemporâneo</div>
+          <div>Turmas: Infantil, Juvenil e Contemporânea</div>
+        </div>
+        <div class="box-prof">
+          <strong>Profª Yasmin Braga</strong>
+          <div>Modalidades: Ballet Clássico e Contemporâneo</div>
+          <div>Turmas: Turmas de dança conforme faixa etária/nível</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Ficha de Pré-Inscrição do Aluno(a) (Responsável)</h2>
       <form id="formInscricao">
         <div class="grade-2">
           <div class="campo">
@@ -295,42 +410,68 @@
           </div>
         </div>
 
-        <div class="grade-2">
+        <div class="grade-3">
           <div class="campo">
             <label for="nomeAluno">Nome completo do aluno(a) *</label>
-            <input id="nomeAluno" type="text" required placeholder="Nome do aluno(a)" />
+            <input id="nomeAluno" type="text" required placeholder="Nome completo" />
           </div>
           <div class="campo">
             <label for="dataNascimento">Data de nascimento do aluno(a) *</label>
             <input id="dataNascimento" type="date" required />
           </div>
+          <div class="campo">
+            <label for="idadeCalculada">Idade do aluno(a)</label>
+            <input id="idadeCalculada" type="text" readonly value="Informe a data" />
+          </div>
         </div>
 
-        <div class="grade-2">
+        <div class="grade-3">
+          <div class="campo">
+            <label for="professora">Professora *</label>
+            <select id="professora" required>
+              <option value="">Selecione a professora...</option>
+              <option value="Profª Bárbara Lobato">Profª Bárbara Lobato</option>
+              <option value="Profª Rayssa Sagica">Profª Rayssa Sagica</option>
+              <option value="Profª Yasmin Braga">Profª Yasmin Braga</option>
+              <option value="A definir pela secretaria">A definir pela secretaria</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="modalidadeProfessora">Modalidade que a prof. dá / Selecionada *</label>
+            <select id="modalidadeProfessora" required>
+              <option value="">Selecione a modalidade...</option>
+              <option value="Ballet Clássico">Ballet Clássico</option>
+              <option value="Dança Contemporânea">Dança Contemporânea</option>
+              <option value="Ballet Clássico + Dança Contemporânea">Ballet Clássico + Dança Contemporânea</option>
+              <option value="Baby Class">Baby Class</option>
+              <option value="Neoclássico">Neoclássico</option>
+            </select>
+          </div>
+
           <div class="campo">
             <label for="turma">Turma / Faixa etária *</label>
             <select id="turma" required>
-              <option value="">Selecione...</option>
+              <option value="">Selecione a turma...</option>
               <option value="Baby Class (2 a 5 anos)">Baby Class (2 a 5 anos)</option>
-              <option value="Ballet Infantil (6 a 9 anos)">Ballet Infantil (6 a 9 anos)</option>
-              <option value="Neoclássico (10 a 12 anos)">Neoclássico (10 a 12 anos)</option>
-              <option value="Juvenil / Adolescente (13 a 17 anos)">Juvenil / Adolescente (13 a 17 anos)</option>
-              <option value="Adulto / Avançado (18+)">Adulto / Avançado (18+)</option>
+              <option value="Ballet Clássico — Infantil (6 a 9 anos)">Ballet Clássico — Infantil (6 a 9 anos)</option>
+              <option value="Ballet Clássico — Juvenil / Intermediário (10 a 14 anos)">Ballet Clássico — Juvenil / Intermediário (10 a 14 anos)</option>
+              <option value="Ballet Clássico — Avançado / Adulto (15+ / 18+)">Ballet Clássico — Avançado / Adulto (15+ / 18+)</option>
+              <option value="Turma de Contemporânea — Juvenil / Adulto">Turma de Contemporânea — Juvenil / Adulto</option>
+              <option value="Turma de Contemporânea — Livre / Iniciante">Turma de Contemporânea — Livre / Iniciante</option>
+              <option value="Neoclássico">Neoclássico</option>
             </select>
+            <div id="sugestaoTurma" class="sugestao-idade">Preencha a data de nascimento para sugestão de faixa/turma.</div>
           </div>
+        </div>
+
+        <div class="grade-2">
           <div class="campo">
             <label for="qtdModalidades">Quantidade de modalidades *</label>
             <select id="qtdModalidades" required>
               <option value="1">1 modalidade</option>
               <option value="2">2 modalidades</option>
             </select>
-          </div>
-        </div>
-
-        <div class="grade-2">
-          <div class="campo">
-            <label for="modalidadesDetalhe">Modalidade(s) de interesse *</label>
-            <input id="modalidadesDetalhe" type="text" required placeholder="Ex.: Ballet Clássico ou Ballet + Contemporâneo" />
           </div>
           <div class="campo">
             <label for="dataReferencia">Data base para cálculo do valor</label>
@@ -344,6 +485,18 @@
         </div>
 
         <div class="resumo-box" id="resumoCalculo">
+          <div class="resumo-linha">
+            <span>Aluno(a) / Idade:</span>
+            <strong id="labelAlunoIdade">—</strong>
+          </div>
+          <div class="resumo-linha">
+            <span>Professora e Modalidade:</span>
+            <strong id="labelProfMod">—</strong>
+          </div>
+          <div class="resumo-linha">
+            <span>Turma:</span>
+            <strong id="labelTurmaResumo">—</strong>
+          </div>
           <div class="resumo-linha">
             <span>Faixa de vigência:</span>
             <strong id="labelVigencia">Até 20/12/2026</strong>
@@ -370,7 +523,7 @@
     </section>
 
     <section id="painelSecretaria" class="card painel-secretaria">
-      <h2>Secretaria — Studio Degagé Dance</h2>
+      <h2>Secretaria e Controle de Pagamentos — Studio Degagé Dance</h2>
       <div id="areaLoginSecretaria">
         <div class="campo">
           <label for="senhaSecretaria">Senha da secretaria</label>
@@ -380,8 +533,45 @@
       </div>
 
       <div id="conteudoSecretaria" style="display: none;">
-        <p><strong>Inscrições salvas neste dispositivo:</strong> <span id="contadorInscricoes">0</span></p>
-        <button type="button" id="btnLimparInscricoes" class="btn btn-secundario">Limpar registros locais</button>
+        <div class="grade-4">
+          <div class="box-metrica">
+            <strong>Alunos registrados</strong>
+            <div class="valor-metrica" id="metricaTotalAlunos">0</div>
+          </div>
+          <div class="box-metrica">
+            <strong>Pagamentos confirmados</strong>
+            <div class="valor-metrica" id="metricaPagos">0</div>
+          </div>
+          <div class="box-metrica">
+            <strong>Pagamentos pendentes</strong>
+            <div class="valor-metrica" id="metricaPendentes">0</div>
+          </div>
+          <div class="box-metrica">
+            <strong>Total recebido (estimado)</strong>
+            <div class="valor-metrica" id="metricaValorRecebido">R$ 0,00</div>
+          </div>
+        </div>
+
+        <div class="barra-acoes-admin">
+          <div class="campo" style="flex: 1; min-width: 180px; margin-bottom: 0;">
+            <label for="filtroStatusPagamento">Filtrar pagamentos</label>
+            <select id="filtroStatusPagamento">
+              <option value="todos">Todos os alunos</option>
+              <option value="Pendente">Apenas Pendentes</option>
+              <option value="Pago">Apenas Pagos</option>
+            </select>
+          </div>
+          <div class="campo" style="flex: 1; min-width: 180px; margin-bottom: 0;">
+            <label for="buscaAlunoAdmin">Buscar aluno(a) ou responsável</label>
+            <input id="buscaAlunoAdmin" type="text" placeholder="Digite o nome..." />
+          </div>
+        </div>
+
+        <div class="barra-acoes-admin">
+          <button type="button" id="btnAdicionarManual" class="btn btn-secundario btn-pequeno">+ Adicionar aluno manualmente</button>
+          <button type="button" id="btnLimparInscricoes" class="btn btn-secundario btn-pequeno">Limpar registros locais</button>
+        </div>
+
         <div id="listaInscricoes" class="lista-inscricoes"></div>
       </div>
     </section>
@@ -393,15 +583,28 @@
 
   <script>
     const SENHA_ADMIN = "degage2027";
-    const WHATSAPP_BARBARA = "5591999999999"; // Substitua pelo número com DDI+DDD se desejar envio direto
+    const WHATSAPP_BARBARA = "5591999999999";
     const STORAGE_KEY = "studio_degage_2027_inscricoes";
 
     const form = document.getElementById("formInscricao");
+    const nomeAlunoInput = document.getElementById("nomeAluno");
+    const dataNascInput = document.getElementById("dataNascimento");
+    const idadeCalculadaInput = document.getElementById("idadeCalculada");
+    const sugestaoTurmaEl = document.getElementById("sugestaoTurma");
+
+    const professoraSelect = document.getElementById("professora");
+    const modalidadeSelect = document.getElementById("modalidadeProfessora");
+    const turmaSelect = document.getElementById("turma");
     const qtdSelect = document.getElementById("qtdModalidades");
     const dataRefInput = document.getElementById("dataReferencia");
+
+    const labelAlunoIdade = document.getElementById("labelAlunoIdade");
+    const labelProfMod = document.getElementById("labelProfMod");
+    const labelTurmaResumo = document.getElementById("labelTurmaResumo");
     const labelVigencia = document.getElementById("labelVigencia");
     const labelModalidades = document.getElementById("labelModalidades");
     const valorMensalidade = document.getElementById("valorMensalidade");
+
     const avisoSucesso = document.getElementById("avisoSucesso");
     const btnCopiarResumo = document.getElementById("btnCopiarResumo");
 
@@ -411,7 +614,14 @@
     const senhaInput = document.getElementById("senhaSecretaria");
     const btnEntrarSecretaria = document.getElementById("btnEntrarSecretaria");
     const btnLimparInscricoes = document.getElementById("btnLimparInscricoes");
-    const contadorInscricoes = document.getElementById("contadorInscricoes");
+    const btnAdicionarManual = document.getElementById("btnAdicionarManual");
+    const filtroStatusPagamento = document.getElementById("filtroStatusPagamento");
+    const buscaAlunoAdmin = document.getElementById("buscaAlunoAdmin");
+
+    const metricaTotalAlunos = document.getElementById("metricaTotalAlunos");
+    const metricaPagos = document.getElementById("metricaPagos");
+    const metricaPendentes = document.getElementById("metricaPendentes");
+    const metricaValorRecebido = document.getElementById("metricaValorRecebido");
     const listaInscricoes = document.getElementById("listaInscricoes");
 
     let ultimoResumoTexto = "";
@@ -425,7 +635,49 @@
 
     dataRefInput.value = hojeISO();
 
+    function formatarMoeda(valorNum) {
+      return `R$ ${Number(valorNum || 0).toFixed(2).replace(".", ",")}`;
+    }
+
+    function calcularIdade(dataNascStr) {
+      if (!dataNascStr) return null;
+      const nasc = new Date(dataNascStr + "T00:00:00");
+      if (isNaN(nasc.getTime())) return null;
+      const hoje = new Date();
+      let idade = hoje.getFullYear() - nasc.getFullYear();
+      const m = hoje.getMonth() - nasc.getMonth();
+      if (m < 0 || (m === 0 && hoje.getDate() < nasc.getDate())) {
+        idade--;
+      }
+      return idade >= 0 ? idade : null;
+    }
+
+    function atualizarIdadeESugestao() {
+      const idade = calcularIdade(dataNascInput.value);
+      if (idade === null) {
+        idadeCalculadaInput.value = "Informe a data";
+        sugestaoTurmaEl.textContent = "Preencha a data de nascimento para sugestão de faixa/turma.";
+        return null;
+      }
+
+      idadeCalculadaInput.value = `${idade} ${idade === 1 ? "ano" : "anos"}`;
+
+      let sugestao = "";
+      if (idade >= 2 && idade <= 5) {
+        sugestao = "Sugestão pela idade: Baby Class (2 a 5 anos)";
+      } else if (idade >= 6 && idade <= 9) {
+        sugestao = "Sugestão pela idade: Ballet Clássico — Infantil (6 a 9 anos)";
+      } else if (idade >= 10 && idade <= 14) {
+        sugestao = "Sugestão pela idade: Ballet Clássico Juvenil ou Turma de Contemporânea";
+      } else {
+        sugestao = "Sugestão pela idade: Ballet Clássico Avançado/Adulto ou Turma de Contemporânea";
+      }
+      sugestaoTurmaEl.textContent = sugestao;
+      return idade;
+    }
+
     function calcularValor() {
+      const idade = atualizarIdadeESugestao();
       const qtd = qtdSelect.value === "2" ? 2 : 1;
       const dataStr = dataRefInput.value || hojeISO();
       const promocional = dataStr <= "2026-12-20";
@@ -439,18 +691,45 @@
         labelVigencia.textContent = "A partir de 21/12/2026";
       }
 
+      const nomeAluno = nomeAlunoInput.value.trim() || "Aluno(a)";
+      labelAlunoIdade.textContent = idade !== null ? `${nomeAluno} (${idade} anos)` : nomeAluno;
+
+      const profNome = professoraSelect.value || "Não selecionada";
+      const modNome = modalidadeSelect.value || "Não selecionada";
+      labelProfMod.textContent = `${profNome} — ${modNome}`;
+      labelTurmaResumo.textContent = turmaSelect.value || "Não selecionada";
+
       labelModalidades.textContent = qtd === 2 ? "2 modalidades" : "1 modalidade";
-      valorMensalidade.textContent = `R$ ${valor.toFixed(2).replace(".", ",")}`;
-      return { qtd, valor, vigenciaTexto: labelVigencia.textContent };
+      valorMensalidade.textContent = formatarMoeda(valor);
+      return { qtd, valor, idade, vigenciaTexto: labelVigencia.textContent };
     }
 
-    qtdSelect.addEventListener("change", calcularValor);
-    dataRefInput.addEventListener("change", calcularValor);
+    [
+      nomeAlunoInput,
+      dataNascInput,
+      professoraSelect,
+      modalidadeSelect,
+      turmaSelect,
+      qtdSelect,
+      dataRefInput
+    ].forEach((el) => {
+      el.addEventListener("input", calcularValor);
+      el.addEventListener("change", calcularValor);
+    });
+
     calcularValor();
 
     function lerInscricoes() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        const dados = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(dados) ? dados.map((item, idx) => ({
+          id: item.id || `reg_${idx}_${Date.now()}`,
+          statusPagamento: item.statusPagamento === "Pago" ? "Pago" : "Pendente",
+          dataPagamento: item.dataPagamento || "",
+          formaPagamento: item.formaPagamento || "",
+          valorNumerico: typeof item.valorNumerico === "number" ? item.valorNumerico : 120,
+          ...item
+        })) : [];
       } catch {
         return [];
       }
@@ -461,42 +740,156 @@
       renderizarInscricoes();
     }
 
+    function alternarPagamento(id) {
+      const lista = lerInscricoes();
+      const atualizada = lista.map((item) => {
+        if (item.id !== id) return item;
+        const vaiPagar = item.statusPagamento !== "Pago";
+        let forma = item.formaPagamento;
+        if (vaiPagar && !forma) {
+          const escolha = prompt("Forma de pagamento (ex.: Pix, Dinheiro, Cartão):", "Pix");
+          forma = escolha ? escolha.trim() : "Confirmado";
+        }
+        return {
+          ...item,
+          statusPagamento: vaiPagar ? "Pago" : "Pendente",
+          dataPagamento: vaiPagar ? new Date().toLocaleDateString("pt-BR") : "",
+          formaPagamento: vaiPagar ? forma : ""
+        };
+      });
+      salvarInscricoes(atualizada);
+    }
+
+    function removerRegistro(id) {
+      if (!confirm("Deseja remover este registro de aluno?")) return;
+      const filtrada = lerInscricoes().filter((item) => item.id !== id);
+      salvarInscricoes(filtrada);
+    }
+
     function renderizarInscricoes() {
       const lista = lerInscricoes();
-      contadorInscricoes.textContent = String(lista.length);
-      if (!lista.length) {
-        listaInscricoes.innerHTML = "<p>Nenhuma pré-inscrição salva neste navegador ainda.</p>";
+      const totalAlunos = lista.length;
+      const pagos = lista.filter((i) => i.statusPagamento === "Pago");
+      const pendentes = lista.filter((i) => i.statusPagamento !== "Pago");
+      const totalRecebido = pagos.reduce((acc, item) => acc + Number(item.valorNumerico || 0), 0);
+
+      metricaTotalAlunos.textContent = String(totalAlunos);
+      metricaPagos.textContent = String(pagos.length);
+      metricaPendentes.textContent = String(pendentes.length);
+      metricaValorRecebido.textContent = formatarMoeda(totalRecebido);
+
+      const filtroStatus = filtroStatusPagamento.value;
+      const termoBusca = buscaAlunoAdmin.value.trim().toLowerCase();
+
+      const visiveis = lista.filter((item) => {
+        const bateStatus = filtroStatus === "todos" || item.statusPagamento === filtroStatus;
+        const textoAlvo = `${item.nomeAluno || ""} ${item.nomeResponsavel || ""} ${item.turma || ""}`.toLowerCase();
+        const bateBusca = !termoBusca || textoAlvo.includes(termoBusca);
+        return bateStatus && bateBusca;
+      });
+
+      if (!visiveis.length) {
+        listaInscricoes.innerHTML = "<p>Nenhum registro encontrado para o filtro atual.</p>";
         return;
       }
-      listaInscricoes.innerHTML = lista
+
+      listaInscricoes.innerHTML = visiveis
         .slice()
         .reverse()
-        .map((item) => `
-          <div class="item-inscricao">
-            <strong>Aluno(a):</strong> ${item.nomeAluno} (${item.turma})<br />
-            <strong>Responsável:</strong> ${item.nomeResponsavel} — ${item.whatsappResponsavel}<br />
-            <strong>Modalidades:</strong> ${item.modalidadesDetalhe} (${item.qtd}x) | <strong>Mensalidade:</strong> ${item.mensalidadeFormatada}<br />
-            <strong>Vigência:</strong> ${item.vigenciaTexto}
-          </div>
-        `)
+        .map((item) => {
+          const ehPago = item.statusPagamento === "Pago";
+          const badgeClasse = ehPago ? "badge badge-pago" : "badge badge-pendente";
+          const detalhePgto = ehPago
+            ? `Pago em ${item.dataPagamento || "hoje"}${item.formaPagamento ? ` (${item.formaPagamento})` : ""}`
+            : "Aguardando pagamento";
+
+          return `
+            <div class="item-inscricao">
+              <div class="topo-item">
+                <strong>${item.nomeAluno} (${item.idadeTexto || "Idade n/i"})</strong>
+                <span class="${badgeClasse}">${item.statusPagamento}</span>
+              </div>
+              <div><strong>Turma:</strong> ${item.turma} | <strong>Prof./Mod.:</strong> ${item.professora} — ${item.modalidadeProfessora} (${item.qtd}x)</div>
+              <div><strong>Responsável:</strong> ${item.nomeResponsavel} — ${item.whatsappResponsavel}</div>
+              <div><strong>Mensalidade:</strong> ${item.mensalidadeFormatada || formatarMoeda(item.valorNumerico)} (${item.vigenciaTexto || ""}) • <strong>Status:</strong> ${detalhePgto}</div>
+              <div class="acoes-item">
+                <button type="button" class="btn btn-pequeno ${ehPago ? "btn-pendente" : "btn-pago"}" onclick="alternarPagamento('${item.id}')">
+                  ${ehPago ? "Marcar como Pendente" : "Marcar como Pago"}
+                </button>
+                <button type="button" class="btn btn-secundario btn-pequeno" style="margin-top:0;" onclick="removerRegistro('${item.id}')">
+                  Excluir
+                </button>
+              </div>
+            </div>
+          `;
+        })
         .join("");
     }
+
+    filtroStatusPagamento.addEventListener("change", renderizarInscricoes);
+    buscaAlunoAdmin.addEventListener("input", renderizarInscricoes);
+
+    btnAdicionarManual.addEventListener("click", () => {
+      const nomeAluno = prompt("Nome completo do aluno(a):");
+      if (!nomeAluno || !nomeAluno.trim()) return;
+      const nomeResponsavel = prompt("Nome do responsável:") || "Não informado";
+      const whatsappResponsavel = prompt("WhatsApp do responsável:") || "Não informado";
+      const turma = prompt("Turma (ex.: Ballet Clássico — Infantil):") || "A definir";
+      const professora = prompt("Professora (ex.: Profª Bárbara Lobato):") || "A definir pela secretaria";
+      const modalidadeProfessora = prompt("Modalidade (ex.: Ballet Clássico / Contemporâneo):") || "Ballet Clássico";
+      const valorTexto = prompt("Valor da mensalidade em reais (ex.: 120 ou 220):", "120") || "120";
+      const valorNum = parseFloat(valorTexto.replace(",", ".")) || 120;
+      const jaPago = confirm("O pagamento já foi confirmado?");
+
+      const registro = {
+        id: `reg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        criadoEm: new Date().toLocaleString("pt-BR"),
+        nomeResponsavel: nomeResponsavel.trim(),
+        whatsappResponsavel: whatsappResponsavel.trim(),
+        nomeAluno: nomeAluno.trim(),
+        dataNascimento: "",
+        idadeTexto: "N/I",
+        professora: professora.trim(),
+        modalidadeProfessora: modalidadeProfessora.trim(),
+        turma: turma.trim(),
+        qtd: valorNum >= 220 ? 2 : 1,
+        vigenciaTexto: "Registro manual",
+        valorNumerico: valorNum,
+        mensalidadeFormatada: formatarMoeda(valorNum),
+        statusPagamento: jaPago ? "Pago" : "Pendente",
+        dataPagamento: jaPago ? new Date().toLocaleDateString("pt-BR") : "",
+        formaPagamento: jaPago ? "Confirmado" : "",
+        observacoes: ""
+      };
+
+      const atual = lerInscricoes();
+      atual.push(registro);
+      salvarInscricoes(atual);
+    });
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const calc = calcularValor();
+      const idadeTexto = calc.idade !== null ? `${calc.idade} anos` : "Não informada";
 
       const registro = {
+        id: `reg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         criadoEm: new Date().toLocaleString("pt-BR"),
         nomeResponsavel: document.getElementById("nomeResponsavel").value.trim(),
         whatsappResponsavel: document.getElementById("whatsappResponsavel").value.trim(),
-        nomeAluno: document.getElementById("nomeAluno").value.trim(),
-        dataNascimento: document.getElementById("dataNascimento").value,
-        turma: document.getElementById("turma").value,
+        nomeAluno: nomeAlunoInput.value.trim(),
+        dataNascimento: dataNascInput.value,
+        idadeTexto,
+        professora: professoraSelect.value,
+        modalidadeProfessora: modalidadeSelect.value,
+        turma: turmaSelect.value,
         qtd: calc.qtd,
-        modalidadesDetalhe: document.getElementById("modalidadesDetalhe").value.trim(),
         vigenciaTexto: calc.vigenciaTexto,
-        mensalidadeFormatada: `R$ ${calc.valor.toFixed(2).replace(".", ",")}`,
+        valorNumerico: calc.valor,
+        mensalidadeFormatada: formatarMoeda(calc.valor),
+        statusPagamento: "Pendente",
+        dataPagamento: "",
+        formaPagamento: "",
         observacoes: document.getElementById("observacoes").value.trim()
       };
 
@@ -507,10 +900,11 @@
       ultimoResumoTexto = [
         "*PRÉ-INSCRIÇÃO 2027 — STUDIO DEGAGÉ DANCE*",
         "Início das aulas: Fevereiro de 2027",
-        `Aluno(a): ${registro.nomeAluno} (Nasc.: ${registro.dataNascimento})`,
+        `Aluno(a): ${registro.nomeAluno} | Idade: ${registro.idadeTexto} (Nasc.: ${registro.dataNascimento})`,
+        `Professora: ${registro.professora}`,
+        `Modalidade: ${registro.modalidadeProfessora} (${registro.qtd}x)`,
         `Turma: ${registro.turma}`,
         `Responsável: ${registro.nomeResponsavel} | WhatsApp: ${registro.whatsappResponsavel}`,
-        `Modalidade(s): ${registro.modalidadesDetalhe} (${registro.qtd}x)`,
         `Vigência: ${registro.vigenciaTexto}`,
         `Mensalidade estimada: ${registro.mensalidadeFormatada}`,
         registro.observacoes ? `Observações: ${registro.observacoes}` : ""
@@ -568,7 +962,7 @@
     });
 
     btnLimparInscricoes.addEventListener("click", () => {
-      if (confirm("Deseja apagar os registros salvos neste aparelho?")) {
+      if (confirm("Deseja apagar todos os registros salvos neste aparelho?")) {
         salvarInscricoes([]);
       }
     });
