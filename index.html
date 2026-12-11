@@ -521,7 +521,7 @@
           </div>
           <div class="campo">
             <label for="dataNascimento">Data de nascimento do aluno(a) *</label>
-            <input id="dataNascimento" type="date" required />
+            <input id="dataNascimento" type="date" min="1920-01-01" max="2030-12-31" required />
           </div>
           <div class="campo">
             <label for="idadeCalculada">Idade do aluno(a)</label>
@@ -579,4 +579,911 @@
             <select id="turmaSecundaria">
               <option value="">Selecione a 2ª turma...</option>
               <option value="Baby Class" data-prof="Profª Bárbara Lobato" data-mod="Baby Class">Baby Class (Profª Bárbara Lobato)</option>
-              <option value="Contemporânea" data-prof="Profª Bárbara Lobato" data-mod="Dança Contemporânea">Contemporânea (Profª Bárbara Lobato
+              <option value="Contemporânea" data-prof="Profª Bárbara Lobato" data-mod="Dança Contemporânea">Contemporânea (Profª Bárbara Lobato)</option>
+              <option value="Ballet Infantil" data-prof="Profª Rayssa Sagica" data-mod="Ballet Infantil">Ballet Infantil (Profª Rayssa Sagica)</option>
+              <option value="Neoclássico" data-prof="Profª Yasmin Braga" data-mod="Neoclássico">Neoclássico (Profª Yasmin Braga)</option>
+              <option value="Ballet Clássico" data-prof="Profª Yasmin Braga" data-mod="Ballet Clássico">Ballet Clássico (Profª Yasmin Braga)</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="professoraSecundaria">Professora da 2ª turma *</label>
+            <select id="professoraSecundaria">
+              <option value="">Selecione a professora...</option>
+              <option value="Profª Bárbara Lobato">Profª Bárbara Lobato</option>
+              <option value="Profª Rayssa Sagica">Profª Rayssa Sagica</option>
+              <option value="Profª Yasmin Braga">Profª Yasmin Braga</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="modalidadeSecundaria">Modalidade da 2ª turma</label>
+            <input id="modalidadeSecundaria" type="text" readonly placeholder="Definida pela 2ª turma" />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="observacoes">Observações (saúde, alergias, horários ou dúvidas)</label>
+          <textarea id="observacoes" rows="3" placeholder="Opcional"></textarea>
+        </div>
+
+        <div class="resumo-box" id="resumoCalculo">
+          <div class="resumo-linha">
+            <span>Aluno(a) / Idade:</span>
+            <strong id="labelAlunoIdade">—</strong>
+          </div>
+          <div class="resumo-linha">
+            <span>Turma(s) e Professora(s):</span>
+            <strong id="labelProfTurma">—</strong>
+          </div>
+          <div class="resumo-linha">
+            <span>Vencimento mensal:</span>
+            <strong>Todo dia 5 (Janeiro a Dezembro)</strong>
+          </div>
+          <div class="resumo-linha">
+            <span>Faixa de vigência:</span>
+            <strong id="labelVigencia">Até 20/12/2026</strong>
+          </div>
+          <div class="resumo-linha">
+            <span>Modalidades selecionadas:</span>
+            <strong id="labelModalidades">1 modalidade</strong>
+          </div>
+          <div class="resumo-linha resumo-total">
+            <span>Mensalidade estimada (2027):</span>
+            <span id="valorMensalidade">R$ 120,00</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primario">
+          Registrar e Preparar Envio para a Profª Bárbara Lobato
+        </button>
+
+        <div id="avisoSucesso" class="aviso-ok">
+          Pré-inscrição registrada neste aparelho! Se o WhatsApp não abrir automaticamente, use o botão abaixo para copiar o resumo.
+          <button type="button" id="btnCopiarResumo" class="btn btn-secundario">Copiar resumo da inscrição</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="painelSecretaria" class="card painel-secretaria">
+      <h2>Secretaria — Pagamentos por Turma (Dia 5 • Jan a Dez)</h2>
+      <div id="areaLoginSecretaria">
+        <div class="campo">
+          <label for="senhaSecretaria">Senha da secretaria</label>
+          <input id="senhaSecretaria" type="password" placeholder="Digite a senha" />
+        </div>
+        <button type="button" id="btnEntrarSecretaria" class="btn btn-primario">Entrar na Secretaria</button>
+      </div>
+
+      <div id="conteudoSecretaria" style="display: none;">
+        <div class="grade-4">
+          <div class="box-metrica">
+            <strong>Alunos na seleção</strong>
+            <div class="valor-metrica" id="metricaTotalAlunos">0</div>
+          </div>
+          <div class="box-metrica">
+            <strong>Pagos no mês</strong>
+            <div class="valor-metrica" id="metricaPagos">0</div>
+          </div>
+          <div class="box-metrica">
+            <strong>Pendentes no mês</strong>
+            <div class="valor-metrica" id="metricaPendentes">0</div>
+          </div>
+          <div class="box-metrica">
+            <strong>Recebido no mês</strong>
+            <div class="valor-metrica" id="metricaValorRecebido">R$ 0,00</div>
+          </div>
+        </div>
+
+        <h3>Área de Pagamentos por Turma (Clique na turma para ver e cobrar)</h3>
+        <div id="abasTurmas" class="abas-turmas"></div>
+        <div id="resumoPorTurma" class="grade-turmas"></div>
+
+        <div id="painelTurmaAcao" class="painel-turma-acao">
+          <div>
+            <strong id="tituloTurmaSelecionada">Todas as turmas</strong>
+            <div id="detalheTurmaSelecionada" style="font-size:0.86rem;color:var(--texto-suave);">
+              Mês: Janeiro (dia 5)
+            </div>
+          </div>
+          <div class="acoes-item" style="margin-top:0;">
+            <button type="button" id="btnMarcarTurmaMesPago" class="btn btn-pago btn-pequeno">
+              Marcar turma como Paga no mês
+            </button>
+            <button type="button" id="btnCopiarRelatorioMes" class="btn btn-secundario btn-pequeno" style="margin-top:0;">
+              Copiar resumo da turma/mês
+            </button>
+          </div>
+        </div>
+
+        <div class="barra-acoes-admin">
+          <div class="campo" style="flex: 1; min-width: 170px; margin-bottom: 0;">
+            <label for="mesReferenciaAdmin">Mês (Venc. dia 5)</label>
+            <select id="mesReferenciaAdmin">
+              <option value="jan">Janeiro (dia 5)</option>
+              <option value="fev">Fevereiro (dia 5)</option>
+              <option value="mar">Março (dia 5)</option>
+              <option value="abr">Abril (dia 5)</option>
+              <option value="mai">Maio (dia 5)</option>
+              <option value="jun">Junho (dia 5)</option>
+              <option value="jul">Julho (dia 5)</option>
+              <option value="ago">Agosto (dia 5)</option>
+              <option value="set">Setembro (dia 5)</option>
+              <option value="out">Outubro (dia 5)</option>
+              <option value="nov">Novembro (dia 5)</option>
+              <option value="dez">Dezembro (dia 5)</option>
+            </select>
+          </div>
+          <div class="campo" style="flex: 1; min-width: 170px; margin-bottom: 0;">
+            <label for="filtroStatusPagamento">Status no mês</label>
+            <select id="filtroStatusPagamento">
+              <option value="todos">Todos os status</option>
+              <option value="Pendente">Apenas Pendentes</option>
+              <option value="Pago">Apenas Pagos</option>
+            </select>
+          </div>
+          <div class="campo" style="flex: 1; min-width: 170px; margin-bottom: 0;">
+            <label for="buscaAlunoAdmin">Buscar aluno(a)</label>
+            <input id="buscaAlunoAdmin" type="text" placeholder="Nome do aluno(a)..." />
+          </div>
+        </div>
+
+        <div class="barra-acoes-admin">
+          <button type="button" id="btnAdicionarManual" class="btn btn-secundario btn-pequeno">+ Adicionar aluno manualmente</button>
+          <button type="button" id="btnExportarBackup" class="btn btn-secundario btn-pequeno">Exportar backup (JSON)</button>
+          <button type="button" id="btnImportarBackup" class="btn btn-secundario btn-pequeno">Importar backup</button>
+          <button type="button" id="btnLimparInscricoes" class="btn btn-secundario btn-pequeno">Limpar registros locais</button>
+          <input id="inputArquivoBackup" type="file" accept=".json,application/json" style="display:none;" />
+        </div>
+
+        <div id="listaInscricoes" class="lista-inscricoes"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Studio Degagé Dance • Vencimento todo dia 5 (Janeiro a Dezembro) • Condições promocionais até 20/12/2026
+  </footer>
+
+  <script>
+    (function () {
+      const SENHA_ADMIN = "degage2027";
+      const WHATSAPP_BARBARA = "5591999999999";
+      const STORAGE_KEY = "studio_degage_2027_inscricoes";
+
+      const MESES_2027 = [
+        { chave: "jan", rotulo: "Jan", nome: "Janeiro" },
+        { chave: "fev", rotulo: "Fev", nome: "Fevereiro" },
+        { chave: "mar", rotulo: "Mar", nome: "Março" },
+        { chave: "abr", rotulo: "Abr", nome: "Abril" },
+        { chave: "mai", rotulo: "Mai", nome: "Maio" },
+        { chave: "jun", rotulo: "Jun", nome: "Junho" },
+        { chave: "jul", rotulo: "Jul", nome: "Julho" },
+        { chave: "ago", rotulo: "Ago", nome: "Agosto" },
+        { chave: "set", rotulo: "Set", nome: "Setembro" },
+        { chave: "out", rotulo: "Out", nome: "Outubro" },
+        { chave: "nov", rotulo: "Nov", nome: "Novembro" },
+        { chave: "dez", rotulo: "Dez", nome: "Dezembro" }
+      ];
+
+      const TURMAS_CADASTRO = [
+        { nome: "Baby Class", prof: "Profª Bárbara Lobato" },
+        { nome: "Contemporânea", prof: "Profª Bárbara Lobato" },
+        { nome: "Ballet Infantil", prof: "Profª Rayssa Sagica" },
+        { nome: "Neoclássico", prof: "Profª Yasmin Braga" },
+        { nome: "Ballet Clássico", prof: "Profª Yasmin Braga" }
+      ];
+
+      const form = document.getElementById("formInscricao");
+      const nomeAlunoInput = document.getElementById("nomeAluno");
+      const dataNascInput = document.getElementById("dataNascimento");
+      const idadeCalculadaInput = document.getElementById("idadeCalculada");
+      const sugestaoTurmaEl = document.getElementById("sugestaoTurma");
+
+      const qtdSelect = document.getElementById("qtdModalidades");
+      const dataRefInput = document.getElementById("dataReferencia");
+
+      const professoraSelect = document.getElementById("professora");
+      const turmaSelect = document.getElementById("turma");
+      const modalidadeInput = document.getElementById("modalidadeProfessora");
+
+      const blocoSegundaModalidade = document.getElementById("blocoSegundaModalidade");
+      const turmaSecundariaSelect = document.getElementById("turmaSecundaria");
+      const professoraSecundariaSelect = document.getElementById("professoraSecundaria");
+      const modalidadeSecundariaInput = document.getElementById("modalidadeSecundaria");
+
+      const labelAlunoIdade = document.getElementById("labelAlunoIdade");
+      const labelProfTurma = document.getElementById("labelProfTurma");
+      const labelVigencia = document.getElementById("labelVigencia");
+      const labelModalidades = document.getElementById("labelModalidades");
+      const valorMensalidade = document.getElementById("valorMensalidade");
+
+      const avisoSucesso = document.getElementById("avisoSucesso");
+      const btnCopiarResumo = document.getElementById("btnCopiarResumo");
+
+      const painelSecretaria = document.getElementById("painelSecretaria");
+      const areaLoginSecretaria = document.getElementById("areaLoginSecretaria");
+      const conteudoSecretaria = document.getElementById("conteudoSecretaria");
+      const senhaInput = document.getElementById("senhaSecretaria");
+      const btnEntrarSecretaria = document.getElementById("btnEntrarSecretaria");
+      const btnLimparInscricoes = document.getElementById("btnLimparInscricoes");
+      const btnAdicionarManual = document.getElementById("btnAdicionarManual");
+      const btnExportarBackup = document.getElementById("btnExportarBackup");
+      const btnImportarBackup = document.getElementById("btnImportarBackup");
+      const inputArquivoBackup = document.getElementById("inputArquivoBackup");
+      const btnCopiarRelatorioMes = document.getElementById("btnCopiarRelatorioMes");
+      const btnMarcarTurmaMesPago = document.getElementById("btnMarcarTurmaMesPago");
+
+      const abasTurmasEl = document.getElementById("abasTurmas");
+      const resumoPorTurma = document.getElementById("resumoPorTurma");
+      const tituloTurmaSelecionada = document.getElementById("tituloTurmaSelecionada");
+      const detalheTurmaSelecionada = document.getElementById("detalheTurmaSelecionada");
+      const mesReferenciaAdmin = document.getElementById("mesReferenciaAdmin");
+      const filtroStatusPagamento = document.getElementById("filtroStatusPagamento");
+      const buscaAlunoAdmin = document.getElementById("buscaAlunoAdmin");
+
+      const metricaTotalAlunos = document.getElementById("metricaTotalAlunos");
+      const metricaPagos = document.getElementById("metricaPagos");
+      const metricaPendentes = document.getElementById("metricaPendentes");
+      const metricaValorRecebido = document.getElementById("metricaValorRecebido");
+      const listaInscricoes = document.getElementById("listaInscricoes");
+
+      let turmaSelecionadaAdmin = "todas";
+      let ultimoResumoTexto = "";
+      let cliquesSecretos = 0;
+
+      function hojeISO() {
+        const agora = new Date();
+        const offset = agora.getTimezoneOffset() * 60000;
+        return new Date(agora.getTime() - offset).toISOString().split("T")[0];
+      }
+
+      if (dataRefInput && !dataRefInput.value) {
+        dataRefInput.value = hojeISO();
+      }
+
+      function formatarMoeda(valorNum) {
+        return `R$ ${Number(valorNum || 0).toFixed(2).replace(".", ",")}`;
+      }
+
+      function criarMapaMesesPadrao(legadoStatus) {
+        const mapa = {};
+        MESES_2027.forEach((m) => {
+          mapa[m.chave] = legadoStatus === "Pago" ? "Pago" : "Pendente";
+        });
+        return mapa;
+      }
+
+      function parseDataISO(dataStr) {
+        if (!dataStr || typeof dataStr !== "string") return null;
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dataStr.trim());
+        if (!match) return null;
+        const ano = Number(match[1]);
+        const mes = Number(match[2]);
+        const dia = Number(match[3]);
+        if (ano < 1900 || ano > 2100 || mes < 1 || mes > 12 || dia < 1 || dia > 31) return null;
+        const data = new Date(ano, mes - 1, dia);
+        if (data.getFullYear() !== ano || data.getMonth() !== mes - 1 || data.getDate() !== dia) {
+          return null;
+        }
+        return data;
+      }
+
+      function calcularIdade(dataNascStr) {
+        const nasc = parseDataISO(dataNascStr);
+        if (!nasc) return null;
+        const hoje = new Date();
+        let idade = hoje.getFullYear() - nasc.getFullYear();
+        const m = hoje.getMonth() - nasc.getMonth();
+        if (m < 0 || (m === 0 && hoje.getDate() < nasc.getDate())) {
+          idade--;
+        }
+        return idade >= 0 ? idade : null;
+      }
+
+      function sincronizarSegundaModalidadeVisibilidade() {
+        const ehDuas = qtdSelect.value === "2";
+        blocoSegundaModalidade.classList.toggle("campo-oculto", !ehDuas);
+        turmaSecundariaSelect.required = ehDuas;
+        professoraSecundariaSelect.required = ehDuas;
+        if (!ehDuas) {
+          turmaSecundariaSelect.value = "";
+          professoraSecundariaSelect.value = "";
+          modalidadeSecundariaInput.value = "";
+          delete professoraSecundariaSelect.dataset.manual;
+        }
+      }
+
+      function sincronizarTurmasEProfessoras() {
+        const optTurma1 = turmaSelect.options[turmaSelect.selectedIndex];
+        if (optTurma1 && optTurma1.value) {
+          const prof1 = optTurma1.getAttribute("data-prof");
+          const mod1 = optTurma1.getAttribute("data-mod");
+          if (prof1 && !professoraSelect.dataset.manual) {
+            professoraSelect.value = prof1;
+          }
+          modalidadeInput.value = mod1 || optTurma1.value;
+        } else {
+          modalidadeInput.value = "";
+        }
+
+        if (qtdSelect.value === "2") {
+          const optTurma2 = turmaSecundariaSelect.options[turmaSecundariaSelect.selectedIndex];
+          if (optTurma2 && optTurma2.value) {
+            const prof2 = optTurma2.getAttribute("data-prof");
+            const mod2 = optTurma2.getAttribute("data-mod");
+            if (prof2 && !professoraSecundariaSelect.dataset.manual) {
+              professoraSecundariaSelect.value = prof2;
+            }
+            modalidadeSecundariaInput.value = mod2 || optTurma2.value;
+          } else {
+            modalidadeSecundariaInput.value = "";
+          }
+        }
+      }
+
+      function atualizarIdadeESugestao() {
+        const idade = calcularIdade(dataNascInput.value);
+        if (idade === null) {
+          idadeCalculadaInput.value = "Informe a data";
+          sugestaoTurmaEl.textContent = "Preencha a data de nascimento para sugestão de turma.";
+          return null;
+        }
+
+        idadeCalculadaInput.value = `${idade} ${idade === 1 ? "ano" : "anos"}`;
+
+        let sugestao = "";
+        if (idade <= 5) {
+          sugestao = "Sugestão pela idade: Baby Class (Profª Bárbara Lobato)";
+        } else if (idade <= 9) {
+          sugestao = "Sugestão pela idade: Ballet Infantil (Profª Rayssa Sagica)";
+        } else if (idade <= 13) {
+          sugestao = "Sugestão pela idade: Ballet Clássico ou Neoclássico (Profª Yasmin Braga)";
+        } else {
+          sugestao = "Sugestão pela idade: Contemporânea (Profª Bárbara) ou Ballet Clássico/Neoclássico (Profª Yasmin)";
+        }
+        sugestaoTurmaEl.textContent = sugestao;
+        return idade;
+      }
+
+      function calcularValor() {
+        sincronizarSegundaModalidadeVisibilidade();
+        sincronizarTurmasEProfessoras();
+        const idade = atualizarIdadeESugestao();
+        const qtd = qtdSelect.value === "2" ? 2 : 1;
+        const dataStr = dataRefInput.value || hojeISO();
+        const promocional = dataStr <= "2026-12-20";
+
+        let valor = 120;
+        if (promocional) {
+          valor = qtd === 2 ? 220 : 120;
+          labelVigencia.textContent = "Até 20/12/2026 (Promocional)";
+        } else {
+          valor = qtd === 2 ? 270 : 150;
+          labelVigencia.textContent = "A partir de 21/12/2026";
+        }
+
+        const nomeAluno = nomeAlunoInput.value.trim() || "Aluno(a)";
+        labelAlunoIdade.textContent = idade !== null ? `${nomeAluno} (${idade} anos)` : nomeAluno;
+
+        const prof1 = professoraSelect.value || "Prof. não selecionada";
+        const turma1 = turmaSelect.value || "1ª turma não selecionada";
+        let textoTurmasResumo = `${turma1} (${prof1})`;
+
+        if (qtd === 2) {
+          const prof2 = professoraSecundariaSelect.value || "Prof. não selecionada";
+          const turma2 = turmaSecundariaSelect.value || "2ª turma não selecionada";
+          textoTurmasResumo = `${turma1} (${prof1}) + ${turma2} (${prof2})`;
+        }
+        labelProfTurma.textContent = textoTurmasResumo;
+
+        labelModalidades.textContent = qtd === 2 ? "2 modalidades" : "1 modalidade";
+        valorMensalidade.textContent = formatarMoeda(valor);
+        return { qtd, valor, idade, vigenciaTexto: labelVigencia.textContent };
+      }
+
+      turmaSelect.addEventListener("change", () => {
+        delete professoraSelect.dataset.manual;
+        calcularValor();
+      });
+
+      professoraSelect.addEventListener("change", () => {
+        professoraSelect.dataset.manual = "1";
+        calcularValor();
+      });
+
+      turmaSecundariaSelect.addEventListener("change", () => {
+        delete professoraSecundariaSelect.dataset.manual;
+        calcularValor();
+      });
+
+      professoraSecundariaSelect.addEventListener("change", () => {
+        professoraSecundariaSelect.dataset.manual = "1";
+        calcularValor();
+      });
+
+      [nomeAlunoInput, dataNascInput, qtdSelect, dataRefInput].forEach((el) => {
+        el.addEventListener("input", calcularValor);
+        el.addEventListener("change", calcularValor);
+        el.addEventListener("blur", calcularValor);
+      });
+
+      setInterval(calcularValor, 400);
+      calcularValor();
+
+      function normalizarRegistro(item, idx) {
+        const baseMeses = criarMapaMesesPadrao(item.statusPagamento);
+        const mesesMesclados = { ...baseMeses, ...(item.mesesPagamento || {}) };
+        return {
+          ...item,
+          id: item.id || `reg_${idx}_${Date.now()}`,
+          valorNumerico: typeof item.valorNumerico === "number" ? item.valorNumerico : 120,
+          turmaSecundaria: item.turmaSecundaria || "",
+          professoraSecundaria: item.professoraSecundaria || "",
+          mesesPagamento: mesesMesclados
+        };
+      }
+
+      function lerInscricoes() {
+        try {
+          const dados = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          return Array.isArray(dados) ? dados.map(normalizarRegistro) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function salvarInscricoes(lista) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+        renderizarInscricoes();
+      }
+
+      function alunoPertenceATurma(item, nomeTurma) {
+        if (nomeTurma === "todas") return true;
+        const alvo = nomeTurma.toLowerCase();
+        const t1 = (item.turma || "").toLowerCase();
+        const t2 = (item.turmaSecundaria || "").toLowerCase();
+        return t1 === alvo || t2 === alvo;
+      }
+
+      function alternarMesAluno(id, chaveMes) {
+        const lista = lerInscricoes();
+        const atualizada = lista.map((item) => {
+          if (item.id !== id) return item;
+          const atualStatus = item.mesesPagamento?.[chaveMes] === "Pago" ? "Pago" : "Pendente";
+          const novoStatus = atualStatus === "Pago" ? "Pendente" : "Pago";
+          return {
+            ...item,
+            mesesPagamento: {
+              ...criarMapaMesesPadrao(),
+              ...(item.mesesPagamento || {}),
+              [chaveMes]: novoStatus
+            }
+          };
+        });
+        salvarInscricoes(atualizada);
+      }
+
+      function removerRegistro(id) {
+        if (!confirm("Deseja remover este registro de aluno?")) return;
+        const filtrada = lerInscricoes().filter((item) => item.id !== id);
+        salvarInscricoes(filtrada);
+      }
+
+      function selecionarTurmaAdmin(nomeTurma) {
+        turmaSelecionadaAdmin = nomeTurma;
+        renderizarInscricoes();
+      }
+
+      function renderizarAbasEResumoTurmas(lista, mesAtual, mesObj) {
+        const opcoesAbas = [
+          { nome: "todas", rotulo: "Todas as Turmas" },
+          ...TURMAS_CADASTRO.map((t) => ({ nome: t.nome, rotulo: t.nome }))
+        ];
+
+        abasTurmasEl.innerHTML = opcoesAbas.map((aba) => {
+          const ativa = turmaSelecionadaAdmin.toLowerCase() === aba.nome.toLowerCase() ? "ativa" : "";
+          return `
+            <button type="button" class="btn-aba-turma ${ativa}" data-turma-aba="${aba.nome}">
+              ${aba.rotulo}
+            </button>
+          `;
+        }).join("");
+
+        abasTurmasEl.querySelectorAll("[data-turma-aba]").forEach((btn) => {
+          btn.addEventListener("click", () => selecionarTurmaAdmin(btn.getAttribute("data-turma-aba")));
+        });
+
+        resumoPorTurma.innerHTML = TURMAS_CADASTRO.map((t) => {
+          const daTurma = lista.filter((i) => alunoPertenceATurma(i, t.nome));
+          const pagosT = daTurma.filter((i) => i.mesesPagamento?.[mesAtual] === "Pago");
+          const pendentesT = daTurma.length - pagosT.length;
+          const recebidoT = pagosT.reduce((acc, item) => acc + Number(item.valorNumerico || 0), 0);
+          const ativa = turmaSelecionadaAdmin.toLowerCase() === t.nome.toLowerCase() ? "ativa" : "";
+
+          return `
+            <div class="box-turma-resumo ${ativa}" data-turma-card="${t.nome}">
+              <strong>${t.nome}</strong>
+              <div style="color:var(--texto-suave);font-size:0.78rem;margin-bottom:4px;">${t.prof}</div>
+              <div>Alunos: <strong>${daTurma.length}</strong></div>
+              <div>Pagos: <strong>${pagosT.length}</strong> • Pend.: <strong>${pendentesT}</strong></div>
+              <div>Recebido (${mesObj.rotulo}): <strong>${formatarMoeda(recebidoT)}</strong></div>
+            </div>
+          `;
+        }).join("");
+
+        resumoPorTurma.querySelectorAll("[data-turma-card]").forEach((card) => {
+          card.addEventListener("click", () => selecionarTurmaAdmin(card.getAttribute("data-turma-card")));
+        });
+
+        if (turmaSelecionadaAdmin === "todas") {
+          tituloTurmaSelecionada.textContent = "Todas as turmas (Visão geral)";
+          btnMarcarTurmaMesPago.textContent = `Marcar todos de ${mesObj.rotulo} como Pagos`;
+        } else {
+          const infoT = TURMAS_CADASTRO.find((t) => t.nome.toLowerCase() === turmaSelecionadaAdmin.toLowerCase());
+          tituloTurmaSelecionada.textContent = `Turma: ${turmaSelecionadaAdmin}${infoT ? ` (${infoT.prof})` : ""}`;
+          btnMarcarTurmaMesPago.textContent = `Marcar ${turmaSelecionadaAdmin} (${mesObj.rotulo}) como Pago`;
+        }
+        detalheTurmaSelecionada.textContent = `Mês de referência: ${mesObj.nome} (vencimento todo dia 5)`;
+      }
+
+      function renderizarInscricoes() {
+        const lista = lerInscricoes();
+        const mesAtual = mesReferenciaAdmin.value || "jan";
+        const mesObj = MESES_2027.find((m) => m.chave === mesAtual) || MESES_2027[0];
+        const filtroStatus = filtroStatusPagamento.value;
+        const termoBusca = buscaAlunoAdmin.value.trim().toLowerCase();
+
+        renderizarAbasEResumoTurmas(lista, mesAtual, mesObj);
+
+        const baseTurma = lista.filter((i) => alunoPertenceATurma(i, turmaSelecionadaAdmin));
+
+        const pagosNoEscopo = baseTurma.filter((i) => i.mesesPagamento?.[mesAtual] === "Pago");
+        const pendentesNoEscopo = baseTurma.filter((i) => i.mesesPagamento?.[mesAtual] !== "Pago");
+        const totalRecebidoEscopo = pagosNoEscopo.reduce((acc, item) => acc + Number(item.valorNumerico || 0), 0);
+
+        metricaTotalAlunos.textContent = String(baseTurma.length);
+        metricaPagos.textContent = String(pagosNoEscopo.length);
+        metricaPendentes.textContent = String(pendentesNoEscopo.length);
+        metricaValorRecebido.textContent = formatarMoeda(totalRecebidoEscopo);
+
+        const visiveis = baseTurma.filter((item) => {
+          const statusNoMes = item.mesesPagamento?.[mesAtual] === "Pago" ? "Pago" : "Pendente";
+          const bateStatus = filtroStatus === "todos" || statusNoMes === filtroStatus;
+          const textoAlvo = `${item.nomeAluno || ""} ${item.nomeResponsavel || ""} ${item.turma || ""} ${item.turmaSecundaria || ""} ${item.professora || ""} ${item.professoraSecundaria || ""}`.toLowerCase();
+          const bateBusca = !termoBusca || textoAlvo.includes(termoBusca);
+          return bateStatus && bateBusca;
+        });
+
+        if (!visiveis.length) {
+          listaInscricoes.innerHTML = `<p>Nenhum aluno encontrado para ${turmaSelecionadaAdmin === "todas" ? "todas as turmas" : turmaSelecionadaAdmin} em ${mesObj.rotulo}/2027 (venc. dia 5).</p>`;
+          return;
+        }
+
+        listaInscricoes.innerHTML = visiveis
+          .slice()
+          .reverse()
+          .map((item) => {
+            const statusNoMes = item.mesesPagamento?.[mesAtual] === "Pago" ? "Pago" : "Pendente";
+            const ehPagoMes = statusNoMes === "Pago";
+
+            const turmasDescricao = item.turmaSecundaria
+              ? `${item.turma} (${item.professora}) + ${item.turmaSecundaria} (${item.professoraSecundaria || "A definir"})`
+              : `${item.turma} (${item.professora})`;
+
+            const botoesMesesHtml = MESES_2027.map((m) => {
+              const st = item.mesesPagamento?.[m.chave] === "Pago" ? "Pago" : "Pendente";
+              return `
+                <button
+                  type="button"
+                  class="btn-mes ${st === "Pago" ? "mes-pago" : "mes-pendente"}"
+                  data-acao="mes"
+                  data-id="${item.id}"
+                  data-mes="${m.chave}"
+                  title="${m.rotulo}/2027 (venc. dia 5): ${st}"
+                >
+                  ${m.rotulo}: ${st === "Pago" ? "Pago" : "Pend."}
+                </button>
+              `;
+            }).join("");
+
+            return `
+              <div class="item-inscricao">
+                <div class="topo-item">
+                  <strong>${item.nomeAluno} (${item.idadeTexto || "Idade n/i"})</strong>
+                  <span class="badge ${ehPagoMes ? "badge-pago" : "badge-pendente"}">
+                    ${mesObj.rotulo} (dia 5): ${statusNoMes}
+                  </span>
+                </div>
+                <div><strong>Turma(s) / Prof.:</strong> ${turmasDescricao} (${item.qtd}x)</div>
+                <div><strong>Responsável:</strong> ${item.nomeResponsavel} — ${item.whatsappResponsavel}</div>
+                <div><strong>Mensalidade:</strong> ${item.mensalidadeFormatada || formatarMoeda(item.valorNumerico)} • Vencimento todo dia 5</div>
+
+                <div class="grade-meses">${botoesMesesHtml}</div>
+
+                <div class="acoes-item">
+                  <button
+                    type="button"
+                    class="btn btn-pequeno ${ehPagoMes ? "btn-pendente" : "btn-pago"}"
+                    data-acao="mes"
+                    data-id="${item.id}"
+                    data-mes="${mesAtual}"
+                  >
+                    ${ehPagoMes ? `Marcar ${mesObj.rotulo} como Pendente` : `Marcar ${mesObj.rotulo} como Pago`}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secundario btn-pequeno"
+                    style="margin-top:0;"
+                    data-acao="excluir"
+                    data-id="${item.id}"
+                  >
+                    Excluir
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        listaInscricoes.querySelectorAll("[data-acao='mes']").forEach((btn) => {
+          btn.addEventListener("click", () => alternarMesAluno(btn.getAttribute("data-id"), btn.getAttribute("data-mes")));
+        });
+
+        listaInscricoes.querySelectorAll("[data-acao='excluir']").forEach((btn) => {
+          btn.addEventListener("click", () => removerRegistro(btn.getAttribute("data-id")));
+        });
+      }
+
+      btnMarcarTurmaMesPago.addEventListener("click", () => {
+        const mesAtual = mesReferenciaAdmin.value || "jan";
+        const mesObj = MESES_2027.find((m) => m.chave === mesAtual) || MESES_2027[0];
+        const alvoTexto = turmaSelecionadaAdmin === "todas" ? "todas as turmas" : `a turma ${turmaSelecionadaAdmin}`;
+        if (!confirm(`Marcar ${mesObj.nome}/2027 (venc. dia 5) como PAGO para os alunos de ${alvoTexto}?`)) return;
+
+        const lista = lerInscricoes();
+        const atualizada = lista.map((item) => {
+          if (!alunoPertenceATurma(item, turmaSelecionadaAdmin)) return item;
+          return {
+            ...item,
+            mesesPagamento: {
+              ...criarMapaMesesPadrao(),
+              ...(item.mesesPagamento || {}),
+              [mesAtual]: "Pago"
+            }
+          };
+        });
+        salvarInscricoes(atualizada);
+      });
+
+      mesReferenciaAdmin.addEventListener("change", renderizarInscricoes);
+      filtroStatusPagamento.addEventListener("change", renderizarInscricoes);
+      buscaAlunoAdmin.addEventListener("input", renderizarInscricoes);
+
+      btnCopiarRelatorioMes.addEventListener("click", async () => {
+        const lista = lerInscricoes();
+        const mesAtual = mesReferenciaAdmin.value || "jan";
+        const mesObj = MESES_2027.find((m) => m.chave === mesAtual) || MESES_2027[0];
+
+        const escopo = lista.filter((i) => alunoPertenceATurma(i, turmaSelecionadaAdmin));
+
+        const pagos = escopo.filter((i) => i.mesesPagamento?.[mesAtual] === "Pago");
+        const pendentes = escopo.filter((i) => i.mesesPagamento?.[mesAtual] !== "Pago");
+        const recebido = pagos.reduce((acc, item) => acc + Number(item.valorNumerico || 0), 0);
+
+        const linhas = [
+          `*CONTROLE POR TURMA (${turmaSelecionadaAdmin === "todas" ? "Todas as turmas" : turmaSelecionadaAdmin} • ${mesObj.rotulo}/2027 • Venc. dia 5) — STUDIO DEGAGÉ DANCE*`,
+          `Pagos: ${pagos.length} | Pendentes: ${pendentes.length} | Recebido: ${formatarMoeda(recebido)}`,
+          "",
+          ...escopo.map((item) => {
+            const st = item.mesesPagamento?.[mesAtual] === "Pago" ? "PAGO" : "PENDENTE";
+            const descT = item.turmaSecundaria
+              ? `${item.turma} + ${item.turmaSecundaria}`
+              : item.turma;
+            return `- ${item.nomeAluno} (${descT}): ${st} (${formatarMoeda(item.valorNumerico)})`;
+          })
+        ].join("\n");
+
+        try {
+          await navigator.clipboard.writeText(linhas);
+          btnCopiarRelatorioMes.textContent = "Resumo copiado!";
+          setTimeout(() => { btnCopiarRelatorioMes.textContent = "Copiar resumo da turma/mês"; }, 2000);
+        } catch {
+          alert(linhas);
+        }
+      });
+
+      btnExportarBackup.addEventListener("click", () => {
+        const dados = lerInscricoes();
+        const blob = new Blob([JSON.stringify(dados, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `backup-studio-degage-2027-${hojeISO()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      btnImportarBackup.addEventListener("click", () => {
+        inputArquivoBackup.click();
+      });
+
+      inputArquivoBackup.addEventListener("change", async (e) => {
+        const arquivo = e.target.files?.[0];
+        if (!arquivo) return;
+        try {
+          const texto = await arquivo.text();
+          const importados = JSON.parse(texto);
+          if (!Array.isArray(importados)) {
+            alert("Arquivo de backup inválido.");
+            return;
+          }
+          const normalizados = importados.map(normalizarRegistro);
+          salvarInscricoes(normalizados);
+          alert(`Backup importado com sucesso (${normalizados.length} registro(s)).`);
+        } catch {
+          alert("Não foi possível ler o arquivo JSON.");
+        } finally {
+          e.target.value = "";
+        }
+      });
+
+      btnAdicionarManual.addEventListener("click", () => {
+        const nomeAluno = prompt("Nome completo do aluno(a):");
+        if (!nomeAluno || !nomeAluno.trim()) return;
+        const nomeResponsavel = prompt("Nome do responsável:") || "Não informado";
+        const whatsappResponsavel = prompt("WhatsApp do responsável:") || "Não informado";
+        const turma = prompt("1ª Turma (Baby Class, Contemporânea, Ballet Infantil, Neoclássico ou Ballet Clássico):", "Ballet Clássico") || "Ballet Clássico";
+        const professora = prompt("Professora da 1ª turma (Profª Bárbara Lobato, Profª Rayssa Sagica ou Profª Yasmin Braga):", "Profª Yasmin Braga") || "Profª Yasmin Braga";
+        const turmaSecundaria = prompt("2ª Turma (deixe em branco se for apenas 1 modalidade):", "") || "";
+        const professoraSecundaria = turmaSecundaria
+          ? (prompt("Professora da 2ª turma:", "Profª Bárbara Lobato") || "Profª Bárbara Lobato")
+          : "";
+        const qtd = turmaSecundaria ? 2 : 1;
+        const valorPadrao = qtd === 2 ? "220" : "120";
+        const valorTexto = prompt("Valor da mensalidade em reais (ex.: 120, 220, 150 ou 270):", valorPadrao) || valorPadrao;
+        const valorNum = parseFloat(valorTexto.replace(",", ".")) || (qtd === 2 ? 220 : 120);
+
+        const registro = {
+          id: `reg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          criadoEm: new Date().toLocaleString("pt-BR"),
+          nomeResponsavel: nomeResponsavel.trim(),
+          whatsappResponsavel: whatsappResponsavel.trim(),
+          nomeAluno: nomeAluno.trim(),
+          dataNascimento: "",
+          idadeTexto: "N/I",
+          professora: professora.trim(),
+          modalidadeProfessora: turma.trim(),
+          turma: turma.trim(),
+          turmaSecundaria: turmaSecundaria.trim(),
+          professoraSecundaria: professoraSecundaria.trim(),
+          qtd,
+          vigenciaTexto: "Registro manual",
+          valorNumerico: valorNum,
+          mensalidadeFormatada: formatarMoeda(valorNum),
+          mesesPagamento: criarMapaMesesPadrao("Pendente"),
+          observacoes: ""
+        };
+
+        const atual = lerInscricoes();
+        atual.push(registro);
+        salvarInscricoes(atual);
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const calc = calcularValor();
+        const idadeTexto = calc.idade !== null ? `${calc.idade} anos` : "Não informada";
+
+        if (calc.qtd === 2 && turmaSelect.value && turmaSecundariaSelect.value && turmaSelect.value === turmaSecundariaSelect.value) {
+          if (!confirm("Você selecionou a mesma turma nas duas opções. Deseja continuar mesmo assim?")) {
+            return;
+          }
+        }
+
+        const registro = {
+          id: `reg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          criadoEm: new Date().toLocaleString("pt-BR"),
+          nomeResponsavel: document.getElementById("nomeResponsavel").value.trim(),
+          whatsappResponsavel: document.getElementById("whatsappResponsavel").value.trim(),
+          nomeAluno: nomeAlunoInput.value.trim(),
+          dataNascimento: dataNascInput.value,
+          idadeTexto,
+          professora: professoraSelect.value,
+          modalidadeProfessora: modalidadeInput.value,
+          turma: turmaSelect.value,
+          turmaSecundaria: calc.qtd === 2 ? turmaSecundariaSelect.value : "",
+          professoraSecundaria: calc.qtd === 2 ? professoraSecundariaSelect.value : "",
+          qtd: calc.qtd,
+          vigenciaTexto: calc.vigenciaTexto,
+          valorNumerico: calc.valor,
+          mensalidadeFormatada: formatarMoeda(calc.valor),
+          mesesPagamento: criarMapaMesesPadrao("Pendente"),
+          observacoes: document.getElementById("observacoes").value.trim()
+        };
+
+        const atual = lerInscricoes();
+        atual.push(registro);
+        salvarInscricoes(atual);
+
+        const linhasTurmas = calc.qtd === 2
+          ? [
+              `1ª Turma: ${registro.turma} (${registro.professora})`,
+              `2ª Turma: ${registro.turmaSecundaria} (${registro.professoraSecundaria})`
+            ]
+          : [`Turma: ${registro.turma} (${registro.professora})`];
+
+        ultimoResumoTexto = [
+          "*MATRÍCULA / MENSALIDADE 2027 — STUDIO DEGAGÉ DANCE*",
+          "Vencimento mensal: Todo dia 5 (Janeiro a Dezembro)",
+          `Aluno(a): ${registro.nomeAluno} | Idade: ${registro.idadeTexto} (Nasc.: ${registro.dataNascimento})`,
+          `Quantidade: ${registro.qtd} ${registro.qtd === 2 ? "modalidades" : "modalidade"}`,
+          ...linhasTurmas,
+          `Responsável: ${registro.nomeResponsavel} | WhatsApp: ${registro.whatsappResponsavel}`,
+          `Vigência: ${registro.vigenciaTexto}`,
+          `Mensalidade estimada: ${registro.mensalidadeFormatada}`,
+          registro.observacoes ? `Observações: ${registro.observacoes}` : ""
+        ].filter(Boolean).join("\n");
+
+        avisoSucesso.style.display = "block";
+
+        const urlWhats = `https://wa.me/${WHATSAPP_BARBARA}?text=${encodeURIComponent(ultimoResumoTexto)}`;
+        window.open(urlWhats, "_blank", "noopener,noreferrer");
+      });
+
+      btnCopiarResumo.addEventListener("click", async () => {
+        if (!ultimoResumoTexto) return;
+        try {
+          await navigator.clipboard.writeText(ultimoResumoTexto);
+          btnCopiarResumo.textContent = "Resumo copiado!";
+          setTimeout(() => { btnCopiarResumo.textContent = "Copiar resumo da inscrição"; }, 2000);
+        } catch {
+          alert(ultimoResumoTexto);
+        }
+      });
+
+      function abrirPainelSecretaria() {
+        painelSecretaria.classList.add("visivel");
+        painelSecretaria.scrollIntoView({ behavior: "smooth" });
+      }
+
+      function acionarGestoSecreto() {
+        cliquesSecretos += 1;
+        if (cliquesSecretos >= 5) {
+          cliquesSecretos = 0;
+          abrirPainelSecretaria();
+        }
+      }
+
+      document.getElementById("brasao").addEventListener("click", acionarGestoSecreto);
+      document.getElementById("tituloEstudio").addEventListener("click", acionarGestoSecreto);
+
+      function verificarHashOuParamAdmin() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("admin") === "1" || window.location.hash === "#secretaria") {
+          abrirPainelSecretaria();
+        }
+      }
+
+      verificarHashOuParamAdmin();
+      window.addEventListener("hashchange", verificarHashOuParamAdmin);
+
+      btnEntrarSecretaria.addEventListener("click", () => {
+        if (senhaInput.value === SENHA_ADMIN) {
+          areaLoginSecretaria.style.display = "none";
+          conteudoSecretaria.style.display = "block";
+          renderizarInscricoes();
+        } else {
+          alert("Senha incorreta.");
+        }
+      });
+
+      btnLimparInscricoes.addEventListener("click", () => {
+        if (confirm("Deseja apagar todos os registros salvos neste aparelho?")) {
+          salvarInscricoes([]);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
