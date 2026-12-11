@@ -748,7 +748,7 @@
   <script>
     (function () {
       const SENHA_ADMIN = "degage2027";
-      const WHATSAPP_BARBARA = "5591999999999";
+      const WHATSAPP_BARBARA = "5591988118129";
       const STORAGE_KEY = "studio_degage_2027_inscricoes";
 
       const MESES_2027 = [
@@ -1427,8 +1427,11 @@
 
         avisoSucesso.style.display = "block";
 
-        const urlWhats = `https://wa.me/${WHATSAPP_BARBARA}?text=${encodeURIComponent(ultimoResumoTexto)}`;
-        window.open(urlWhats, "_blank", "noopener,noreferrer");
+        const numeroLimpo = (WHATSAPP_BARBARA || "").replace(/\D/g, "");
+        if (numeroLimpo) {
+          const urlWhats = `https://wa.me/${numeroLimpo}?text=${encodeURIComponent(ultimoResumoTexto)}`;
+          window.open(urlWhats, "_blank", "noopener,noreferrer");
+        }
       });
 
       btnCopiarResumo.addEventListener("click", async () => {
