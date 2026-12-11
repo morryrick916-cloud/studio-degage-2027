@@ -72,7 +72,7 @@
 
     .subtitulo {
       margin: 6px auto 14px;
-      max-width: 680px;
+      max-width: 720px;
       color: var(--blush);
       font-size: 0.98rem;
     }
@@ -89,7 +89,7 @@
     }
 
     .container {
-      max-width: 920px;
+      max-width: 960px;
       margin: -18px auto 48px;
       padding: 0 14px;
     }
@@ -231,8 +231,8 @@
 
     .btn-pequeno {
       width: auto;
-      padding: 8px 12px;
-      font-size: 0.85rem;
+      padding: 7px 11px;
+      font-size: 0.84rem;
       border-radius: 9px;
     }
 
@@ -288,6 +288,34 @@
       flex-wrap: wrap;
       gap: 10px;
       margin: 12px 0;
+    }
+
+    .grade-meses {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .btn-mes {
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #cfa9b2;
+    }
+
+    .btn-mes.mes-pago {
+      background: var(--pago-bg);
+      color: var(--sucesso);
+      border-color: #8cc5a5;
+    }
+
+    .btn-mes.mes-pendente {
+      background: var(--pendente-bg);
+      color: var(--pendente);
+      border-color: #e8be7d;
     }
 
     .lista-inscricoes {
@@ -353,24 +381,26 @@
     <div id="brasao" class="brasao" title="Studio Degagé Dance">SD</div>
     <h1 id="tituloEstudio" class="titulo-estudio">Studio Degagé Dance</h1>
     <p class="subtitulo">
-      Pré-inscrição de Matrículas — Temporada 2027 (início das aulas em fevereiro de 2027). Preenchimento pelos pais ou responsáveis.
+      Matrículas e Mensalidades — Temporada 2027 (vencimento todo dia 5, de janeiro a dezembro).
     </p>
-    <span class="faixa-prazo">Condições promocionais válidas até 20/12/2026</span>
+    <span class="faixa-prazo">Vencimento todo dia 5 (Jan a Dez) • Promoções até 20/12/2026</span>
   </header>
 
   <main class="container">
     <section class="card">
-      <h2>Tabela de Valores e Vigência (2027)</h2>
+      <h2>Tabela de Valores, Vencimento e Vigência (2027)</h2>
       <div class="grade-2">
         <div class="box-preco">
           <strong>Até 20/12/2026 (Condição Vigente)</strong>
           <div>1 modalidade: R$ 120,00 / mês</div>
           <div>2 modalidades: R$ 220,00 / mês</div>
+          <div>Vencimento mensal: todo dia 5 (Jan a Dez)</div>
         </div>
         <div class="box-preco">
           <strong>A partir de 21/12/2026</strong>
           <div>1 modalidade: R$ 150,00 / mês</div>
           <div>2 modalidades: R$ 270,00 / mês</div>
+          <div>Vencimento mensal: todo dia 5 (Jan a Dez)</div>
         </div>
       </div>
     </section>
@@ -380,18 +410,15 @@
       <div class="grade-3">
         <div class="box-prof">
           <strong>Profª Bárbara Lobato</strong>
-          <div>Modalidades: Ballet Clássico e turmas formativas</div>
-          <div>Turmas: Baby Class, Infantil, Neoclássico e Adulto</div>
+          <div>Turmas: Baby Class e Contemporânea</div>
         </div>
         <div class="box-prof">
           <strong>Profª Rayssa Sagica</strong>
-          <div>Modalidades: Ballet Clássico e Contemporâneo</div>
-          <div>Turmas: Infantil, Juvenil e Contemporânea</div>
+          <div>Turma: Ballet Infantil</div>
         </div>
         <div class="box-prof">
           <strong>Profª Yasmin Braga</strong>
-          <div>Modalidades: Ballet Clássico e Contemporâneo</div>
-          <div>Turmas: Turmas de dança conforme faixa etária/nível</div>
+          <div>Turmas: Neoclássico e Ballet Clássico</div>
         </div>
       </div>
     </section>
@@ -433,35 +460,25 @@
               <option value="Profª Bárbara Lobato">Profª Bárbara Lobato</option>
               <option value="Profª Rayssa Sagica">Profª Rayssa Sagica</option>
               <option value="Profª Yasmin Braga">Profª Yasmin Braga</option>
-              <option value="A definir pela secretaria">A definir pela secretaria</option>
             </select>
           </div>
 
           <div class="campo">
-            <label for="modalidadeProfessora">Modalidade que a prof. dá / Selecionada *</label>
-            <select id="modalidadeProfessora" required>
-              <option value="">Selecione a modalidade...</option>
-              <option value="Ballet Clássico">Ballet Clássico</option>
-              <option value="Dança Contemporânea">Dança Contemporânea</option>
-              <option value="Ballet Clássico + Dança Contemporânea">Ballet Clássico + Dança Contemporânea</option>
-              <option value="Baby Class">Baby Class</option>
-              <option value="Neoclássico">Neoclássico</option>
-            </select>
-          </div>
-
-          <div class="campo">
-            <label for="turma">Turma / Faixa etária *</label>
+            <label for="turma">Turma / Modalidade *</label>
             <select id="turma" required>
               <option value="">Selecione a turma...</option>
-              <option value="Baby Class (2 a 5 anos)">Baby Class (2 a 5 anos)</option>
-              <option value="Ballet Clássico — Infantil (6 a 9 anos)">Ballet Clássico — Infantil (6 a 9 anos)</option>
-              <option value="Ballet Clássico — Juvenil / Intermediário (10 a 14 anos)">Ballet Clássico — Juvenil / Intermediário (10 a 14 anos)</option>
-              <option value="Ballet Clássico — Avançado / Adulto (15+ / 18+)">Ballet Clássico — Avançado / Adulto (15+ / 18+)</option>
-              <option value="Turma de Contemporânea — Juvenil / Adulto">Turma de Contemporânea — Juvenil / Adulto</option>
-              <option value="Turma de Contemporânea — Livre / Iniciante">Turma de Contemporânea — Livre / Iniciante</option>
-              <option value="Neoclássico">Neoclássico</option>
+              <option value="Baby Class" data-prof="Profª Bárbara Lobato" data-mod="Baby Class">Baby Class (Profª Bárbara Lobato)</option>
+              <option value="Contemporânea" data-prof="Profª Bárbara Lobato" data-mod="Dança Contemporânea">Contemporânea (Profª Bárbara Lobato)</option>
+              <option value="Ballet Infantil" data-prof="Profª Rayssa Sagica" data-mod="Ballet Infantil">Ballet Infantil (Profª Rayssa Sagica)</option>
+              <option value="Neoclássico" data-prof="Profª Yasmin Braga" data-mod="Neoclássico">Neoclássico (Profª Yasmin Braga)</option>
+              <option value="Ballet Clássico" data-prof="Profª Yasmin Braga" data-mod="Ballet Clássico">Ballet Clássico (Profª Yasmin Braga)</option>
             </select>
-            <div id="sugestaoTurma" class="sugestao-idade">Preencha a data de nascimento para sugestão de faixa/turma.</div>
+            <div id="sugestaoTurma" class="sugestao-idade">Preencha a data de nascimento para sugestão de turma.</div>
+          </div>
+
+          <div class="campo">
+            <label for="modalidadeProfessora">Modalidade da turma *</label>
+            <input id="modalidadeProfessora" type="text" readonly required placeholder="Definida pela turma" />
           </div>
         </div>
 
@@ -490,12 +507,12 @@
             <strong id="labelAlunoIdade">—</strong>
           </div>
           <div class="resumo-linha">
-            <span>Professora e Modalidade:</span>
-            <strong id="labelProfMod">—</strong>
+            <span>Professora e Turma:</span>
+            <strong id="labelProfTurma">—</strong>
           </div>
           <div class="resumo-linha">
-            <span>Turma:</span>
-            <strong id="labelTurmaResumo">—</strong>
+            <span>Vencimento mensal:</span>
+            <strong>Todo dia 5 (Janeiro a Dezembro)</strong>
           </div>
           <div class="resumo-linha">
             <span>Faixa de vigência:</span>
@@ -523,7 +540,7 @@
     </section>
 
     <section id="painelSecretaria" class="card painel-secretaria">
-      <h2>Secretaria e Controle de Pagamentos — Studio Degagé Dance</h2>
+      <h2>Secretaria e Pagamentos (Dia 5 • Jan a Dez) — Studio Degagé Dance</h2>
       <div id="areaLoginSecretaria">
         <div class="campo">
           <label for="senhaSecretaria">Senha da secretaria</label>
@@ -539,36 +556,54 @@
             <div class="valor-metrica" id="metricaTotalAlunos">0</div>
           </div>
           <div class="box-metrica">
-            <strong>Pagamentos confirmados</strong>
+            <strong>Pagos no mês</strong>
             <div class="valor-metrica" id="metricaPagos">0</div>
           </div>
           <div class="box-metrica">
-            <strong>Pagamentos pendentes</strong>
+            <strong>Pendentes no mês</strong>
             <div class="valor-metrica" id="metricaPendentes">0</div>
           </div>
           <div class="box-metrica">
-            <strong>Total recebido (estimado)</strong>
+            <strong>Recebido no mês</strong>
             <div class="valor-metrica" id="metricaValorRecebido">R$ 0,00</div>
           </div>
         </div>
 
         <div class="barra-acoes-admin">
-          <div class="campo" style="flex: 1; min-width: 180px; margin-bottom: 0;">
-            <label for="filtroStatusPagamento">Filtrar pagamentos</label>
+          <div class="campo" style="flex: 1; min-width: 170px; margin-bottom: 0;">
+            <label for="mesReferenciaAdmin">Mês de referência (Venc. dia 5)</label>
+            <select id="mesReferenciaAdmin">
+              <option value="jan">Janeiro (dia 5)</option>
+              <option value="fev">Fevereiro (dia 5)</option>
+              <option value="mar">Março (dia 5)</option>
+              <option value="abr">Abril (dia 5)</option>
+              <option value="mai">Maio (dia 5)</option>
+              <option value="jun">Junho (dia 5)</option>
+              <option value="jul">Julho (dia 5)</option>
+              <option value="ago">Agosto (dia 5)</option>
+              <option value="set">Setembro (dia 5)</option>
+              <option value="out">Outubro (dia 5)</option>
+              <option value="nov">Novembro (dia 5)</option>
+              <option value="dez">Dezembro (dia 5)</option>
+            </select>
+          </div>
+          <div class="campo" style="flex: 1; min-width: 170px; margin-bottom: 0;">
+            <label for="filtroStatusPagamento">Status no mês selecionado</label>
             <select id="filtroStatusPagamento">
               <option value="todos">Todos os alunos</option>
               <option value="Pendente">Apenas Pendentes</option>
               <option value="Pago">Apenas Pagos</option>
             </select>
           </div>
-          <div class="campo" style="flex: 1; min-width: 180px; margin-bottom: 0;">
-            <label for="buscaAlunoAdmin">Buscar aluno(a) ou responsável</label>
-            <input id="buscaAlunoAdmin" type="text" placeholder="Digite o nome..." />
+          <div class="campo" style="flex: 1; min-width: 170px; margin-bottom: 0;">
+            <label for="buscaAlunoAdmin">Buscar aluno(a), prof. ou turma</label>
+            <input id="buscaAlunoAdmin" type="text" placeholder="Digite para filtrar..." />
           </div>
         </div>
 
         <div class="barra-acoes-admin">
           <button type="button" id="btnAdicionarManual" class="btn btn-secundario btn-pequeno">+ Adicionar aluno manualmente</button>
+          <button type="button" id="btnCopiarRelatorioMes" class="btn btn-secundario btn-pequeno">Copiar resumo do mês</button>
           <button type="button" id="btnLimparInscricoes" class="btn btn-secundario btn-pequeno">Limpar registros locais</button>
         </div>
 
@@ -578,13 +613,28 @@
   </main>
 
   <footer class="rodape">
-    Studio Degagé Dance • Início das aulas em fevereiro de 2027 • Condições promocionais até 20/12/2026
+    Studio Degagé Dance • Vencimento todo dia 5 (Janeiro a Dezembro) • Condições promocionais até 20/12/2026
   </footer>
 
   <script>
     const SENHA_ADMIN = "degage2027";
     const WHATSAPP_BARBARA = "5591999999999";
     const STORAGE_KEY = "studio_degage_2027_inscricoes";
+
+    const MESES_2027 = [
+      { chave: "jan", rotulo: "Jan" },
+      { chave: "fev", rotulo: "Fev" },
+      { chave: "mar", rotulo: "Mar" },
+      { chave: "abr", rotulo: "Abr" },
+      { chave: "mai", rotulo: "Mai" },
+      { chave: "jun", rotulo: "Jun" },
+      { chave: "jul", rotulo: "Jul" },
+      { chave: "ago", rotulo: "Ago" },
+      { chave: "set", rotulo: "Set" },
+      { chave: "out", rotulo: "Out" },
+      { chave: "nov", rotulo: "Nov" },
+      { chave: "dez", rotulo: "Dez" }
+    ];
 
     const form = document.getElementById("formInscricao");
     const nomeAlunoInput = document.getElementById("nomeAluno");
@@ -593,14 +643,13 @@
     const sugestaoTurmaEl = document.getElementById("sugestaoTurma");
 
     const professoraSelect = document.getElementById("professora");
-    const modalidadeSelect = document.getElementById("modalidadeProfessora");
     const turmaSelect = document.getElementById("turma");
+    const modalidadeInput = document.getElementById("modalidadeProfessora");
     const qtdSelect = document.getElementById("qtdModalidades");
     const dataRefInput = document.getElementById("dataReferencia");
 
     const labelAlunoIdade = document.getElementById("labelAlunoIdade");
-    const labelProfMod = document.getElementById("labelProfMod");
-    const labelTurmaResumo = document.getElementById("labelTurmaResumo");
+    const labelProfTurma = document.getElementById("labelProfTurma");
     const labelVigencia = document.getElementById("labelVigencia");
     const labelModalidades = document.getElementById("labelModalidades");
     const valorMensalidade = document.getElementById("valorMensalidade");
@@ -615,6 +664,9 @@
     const btnEntrarSecretaria = document.getElementById("btnEntrarSecretaria");
     const btnLimparInscricoes = document.getElementById("btnLimparInscricoes");
     const btnAdicionarManual = document.getElementById("btnAdicionarManual");
+    const btnCopiarRelatorioMes = document.getElementById("btnCopiarRelatorioMes");
+
+    const mesReferenciaAdmin = document.getElementById("mesReferenciaAdmin");
     const filtroStatusPagamento = document.getElementById("filtroStatusPagamento");
     const buscaAlunoAdmin = document.getElementById("buscaAlunoAdmin");
 
@@ -639,6 +691,14 @@
       return `R$ ${Number(valorNum || 0).toFixed(2).replace(".", ",")}`;
     }
 
+    function criarMapaMesesPadrao(legadoStatus) {
+      const mapa = {};
+      MESES_2027.forEach((m) => {
+        mapa[m.chave] = legadoStatus === "Pago" ? "Pago" : "Pendente";
+      });
+      return mapa;
+    }
+
     function calcularIdade(dataNascStr) {
       if (!dataNascStr) return null;
       const nasc = new Date(dataNascStr + "T00:00:00");
@@ -652,31 +712,46 @@
       return idade >= 0 ? idade : null;
     }
 
+    function sincronizarTurmaEProfessora() {
+      const optTurma = turmaSelect.options[turmaSelect.selectedIndex];
+      if (optTurma && optTurma.value) {
+        const profDaTurma = optTurma.getAttribute("data-prof");
+        const modDaTurma = optTurma.getAttribute("data-mod");
+        if (profDaTurma) {
+          professoraSelect.value = profDaTurma;
+        }
+        modalidadeInput.value = modDaTurma || optTurma.value;
+      } else {
+        modalidadeInput.value = "";
+      }
+    }
+
     function atualizarIdadeESugestao() {
       const idade = calcularIdade(dataNascInput.value);
       if (idade === null) {
         idadeCalculadaInput.value = "Informe a data";
-        sugestaoTurmaEl.textContent = "Preencha a data de nascimento para sugestão de faixa/turma.";
+        sugestaoTurmaEl.textContent = "Preencha a data de nascimento para sugestão de turma.";
         return null;
       }
 
       idadeCalculadaInput.value = `${idade} ${idade === 1 ? "ano" : "anos"}`;
 
       let sugestao = "";
-      if (idade >= 2 && idade <= 5) {
-        sugestao = "Sugestão pela idade: Baby Class (2 a 5 anos)";
-      } else if (idade >= 6 && idade <= 9) {
-        sugestao = "Sugestão pela idade: Ballet Clássico — Infantil (6 a 9 anos)";
-      } else if (idade >= 10 && idade <= 14) {
-        sugestao = "Sugestão pela idade: Ballet Clássico Juvenil ou Turma de Contemporânea";
+      if (idade <= 5) {
+        sugestao = "Sugestão pela idade: Baby Class (Profª Bárbara Lobato)";
+      } else if (idade <= 9) {
+        sugestao = "Sugestão pela idade: Ballet Infantil (Profª Rayssa Sagica)";
+      } else if (idade <= 13) {
+        sugestao = "Sugestão pela idade: Ballet Clássico ou Neoclássico (Profª Yasmin Braga)";
       } else {
-        sugestao = "Sugestão pela idade: Ballet Clássico Avançado/Adulto ou Turma de Contemporânea";
+        sugestao = "Sugestão pela idade: Contemporânea (Profª Bárbara) ou Ballet Clássico/Neoclássico (Profª Yasmin)";
       }
       sugestaoTurmaEl.textContent = sugestao;
       return idade;
     }
 
     function calcularValor() {
+      sincronizarTurmaEProfessora();
       const idade = atualizarIdadeESugestao();
       const qtd = qtdSelect.value === "2" ? 2 : 1;
       const dataStr = dataRefInput.value || hojeISO();
@@ -695,9 +770,8 @@
       labelAlunoIdade.textContent = idade !== null ? `${nomeAluno} (${idade} anos)` : nomeAluno;
 
       const profNome = professoraSelect.value || "Não selecionada";
-      const modNome = modalidadeSelect.value || "Não selecionada";
-      labelProfMod.textContent = `${profNome} — ${modNome}`;
-      labelTurmaResumo.textContent = turmaSelect.value || "Não selecionada";
+      const turmaNome = turmaSelect.value || "Não selecionada";
+      labelProfTurma.textContent = `${profNome} — ${turmaNome}`;
 
       labelModalidades.textContent = qtd === 2 ? "2 modalidades" : "1 modalidade";
       valorMensalidade.textContent = formatarMoeda(valor);
@@ -708,7 +782,6 @@
       nomeAlunoInput,
       dataNascInput,
       professoraSelect,
-      modalidadeSelect,
       turmaSelect,
       qtdSelect,
       dataRefInput
@@ -722,14 +795,16 @@
     function lerInscricoes() {
       try {
         const dados = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        return Array.isArray(dados) ? dados.map((item, idx) => ({
-          id: item.id || `reg_${idx}_${Date.now()}`,
-          statusPagamento: item.statusPagamento === "Pago" ? "Pago" : "Pendente",
-          dataPagamento: item.dataPagamento || "",
-          formaPagamento: item.formaPagamento || "",
-          valorNumerico: typeof item.valorNumerico === "number" ? item.valorNumerico : 120,
-          ...item
-        })) : [];
+        return Array.isArray(dados) ? dados.map((item, idx) => {
+          const baseMeses = criarMapaMesesPadrao(item.statusPagamento);
+          const mesesMesclados = { ...baseMeses, ...(item.mesesPagamento || {}) };
+          return {
+            id: item.id || `reg_${idx}_${Date.now()}`,
+            valorNumerico: typeof item.valorNumerico === "number" ? item.valorNumerico : 120,
+            mesesPagamento: mesesMesclados,
+            ...item
+          };
+        }) : [];
       } catch {
         return [];
       }
@@ -740,21 +815,19 @@
       renderizarInscricoes();
     }
 
-    function alternarPagamento(id) {
+    function alternarMesAluno(id, chaveMes) {
       const lista = lerInscricoes();
       const atualizada = lista.map((item) => {
         if (item.id !== id) return item;
-        const vaiPagar = item.statusPagamento !== "Pago";
-        let forma = item.formaPagamento;
-        if (vaiPagar && !forma) {
-          const escolha = prompt("Forma de pagamento (ex.: Pix, Dinheiro, Cartão):", "Pix");
-          forma = escolha ? escolha.trim() : "Confirmado";
-        }
+        const atualStatus = item.mesesPagamento?.[chaveMes] === "Pago" ? "Pago" : "Pendente";
+        const novoStatus = atualStatus === "Pago" ? "Pendente" : "Pago";
         return {
           ...item,
-          statusPagamento: vaiPagar ? "Pago" : "Pendente",
-          dataPagamento: vaiPagar ? new Date().toLocaleDateString("pt-BR") : "",
-          formaPagamento: vaiPagar ? forma : ""
+          mesesPagamento: {
+            ...criarMapaMesesPadrao(),
+            ...(item.mesesPagamento || {}),
+            [chaveMes]: novoStatus
+          }
         };
       });
       salvarInscricoes(atualizada);
@@ -768,28 +841,32 @@
 
     function renderizarInscricoes() {
       const lista = lerInscricoes();
+      const mesAtual = mesReferenciaAdmin.value || "jan";
+      const mesObj = MESES_2027.find((m) => m.chave === mesAtual) || MESES_2027[0];
+
       const totalAlunos = lista.length;
-      const pagos = lista.filter((i) => i.statusPagamento === "Pago");
-      const pendentes = lista.filter((i) => i.statusPagamento !== "Pago");
-      const totalRecebido = pagos.reduce((acc, item) => acc + Number(item.valorNumerico || 0), 0);
+      const pagosMes = lista.filter((i) => i.mesesPagamento?.[mesAtual] === "Pago");
+      const pendentesMes = lista.filter((i) => i.mesesPagamento?.[mesAtual] !== "Pago");
+      const totalRecebidoMes = pagosMes.reduce((acc, item) => acc + Number(item.valorNumerico || 0), 0);
 
       metricaTotalAlunos.textContent = String(totalAlunos);
-      metricaPagos.textContent = String(pagos.length);
-      metricaPendentes.textContent = String(pendentes.length);
-      metricaValorRecebido.textContent = formatarMoeda(totalRecebido);
+      metricaPagos.textContent = String(pagosMes.length);
+      metricaPendentes.textContent = String(pendentesMes.length);
+      metricaValorRecebido.textContent = formatarMoeda(totalRecebidoMes);
 
       const filtroStatus = filtroStatusPagamento.value;
       const termoBusca = buscaAlunoAdmin.value.trim().toLowerCase();
 
       const visiveis = lista.filter((item) => {
-        const bateStatus = filtroStatus === "todos" || item.statusPagamento === filtroStatus;
-        const textoAlvo = `${item.nomeAluno || ""} ${item.nomeResponsavel || ""} ${item.turma || ""}`.toLowerCase();
+        const statusNoMes = item.mesesPagamento?.[mesAtual] === "Pago" ? "Pago" : "Pendente";
+        const bateStatus = filtroStatus === "todos" || statusNoMes === filtroStatus;
+        const textoAlvo = `${item.nomeAluno || ""} ${item.nomeResponsavel || ""} ${item.turma || ""} ${item.professora || ""}`.toLowerCase();
         const bateBusca = !termoBusca || textoAlvo.includes(termoBusca);
         return bateStatus && bateBusca;
       });
 
       if (!visiveis.length) {
-        listaInscricoes.innerHTML = "<p>Nenhum registro encontrado para o filtro atual.</p>";
+        listaInscricoes.innerHTML = `<p>Nenhum aluno encontrado para ${mesObj.rotulo}/2027 (venc. dia 5).</p>`;
         return;
       }
 
@@ -797,26 +874,51 @@
         .slice()
         .reverse()
         .map((item) => {
-          const ehPago = item.statusPagamento === "Pago";
-          const badgeClasse = ehPago ? "badge badge-pago" : "badge badge-pendente";
-          const detalhePgto = ehPago
-            ? `Pago em ${item.dataPagamento || "hoje"}${item.formaPagamento ? ` (${item.formaPagamento})` : ""}`
-            : "Aguardando pagamento";
+          const statusNoMes = item.mesesPagamento?.[mesAtual] === "Pago" ? "Pago" : "Pendente";
+          const ehPagoMes = statusNoMes === "Pago";
+
+          const botoesMesesHtml = MESES_2027.map((m) => {
+            const st = item.mesesPagamento?.[m.chave] === "Pago" ? "Pago" : "Pendente";
+            return `
+              <button
+                type="button"
+                class="btn-mes ${st === "Pago" ? "mes-pago" : "mes-pendente"}"
+                onclick="alternarMesAluno('${item.id}', '${m.chave}')"
+                title="${m.rotulo}/2027 (venc. dia 5): ${st}"
+              >
+                ${m.rotulo}: ${st === "Pago" ? "Pago" : "Pend."}
+              </button>
+            `;
+          }).join("");
 
           return `
             <div class="item-inscricao">
               <div class="topo-item">
                 <strong>${item.nomeAluno} (${item.idadeTexto || "Idade n/i"})</strong>
-                <span class="${badgeClasse}">${item.statusPagamento}</span>
+                <span class="badge ${ehPagoMes ? "badge-pago" : "badge-pendente"}">
+                  ${mesObj.rotulo} (dia 5): ${statusNoMes}
+                </span>
               </div>
-              <div><strong>Turma:</strong> ${item.turma} | <strong>Prof./Mod.:</strong> ${item.professora} — ${item.modalidadeProfessora} (${item.qtd}x)</div>
+              <div><strong>Professora / Turma:</strong> ${item.professora} — ${item.turma} (${item.qtd}x)</div>
               <div><strong>Responsável:</strong> ${item.nomeResponsavel} — ${item.whatsappResponsavel}</div>
-              <div><strong>Mensalidade:</strong> ${item.mensalidadeFormatada || formatarMoeda(item.valorNumerico)} (${item.vigenciaTexto || ""}) • <strong>Status:</strong> ${detalhePgto}</div>
+              <div><strong>Mensalidade:</strong> ${item.mensalidadeFormatada || formatarMoeda(item.valorNumerico)} • Vencimento todo dia 5</div>
+
+              <div class="grade-meses">${botoesMesesHtml}</div>
+
               <div class="acoes-item">
-                <button type="button" class="btn btn-pequeno ${ehPago ? "btn-pendente" : "btn-pago"}" onclick="alternarPagamento('${item.id}')">
-                  ${ehPago ? "Marcar como Pendente" : "Marcar como Pago"}
+                <button
+                  type="button"
+                  class="btn btn-pequeno ${ehPagoMes ? "btn-pendente" : "btn-pago"}"
+                  onclick="alternarMesAluno('${item.id}', '${mesAtual}')"
+                >
+                  ${ehPagoMes ? `Marcar ${mesObj.rotulo} como Pendente` : `Marcar ${mesObj.rotulo} como Pago`}
                 </button>
-                <button type="button" class="btn btn-secundario btn-pequeno" style="margin-top:0;" onclick="removerRegistro('${item.id}')">
+                <button
+                  type="button"
+                  class="btn btn-secundario btn-pequeno"
+                  style="margin-top:0;"
+                  onclick="removerRegistro('${item.id}')"
+                >
                   Excluir
                 </button>
               </div>
@@ -826,20 +928,46 @@
         .join("");
     }
 
+    mesReferenciaAdmin.addEventListener("change", renderizarInscricoes);
     filtroStatusPagamento.addEventListener("change", renderizarInscricoes);
     buscaAlunoAdmin.addEventListener("input", renderizarInscricoes);
+
+    btnCopiarRelatorioMes.addEventListener("click", async () => {
+      const lista = lerInscricoes();
+      const mesAtual = mesReferenciaAdmin.value || "jan";
+      const mesObj = MESES_2027.find((m) => m.chave === mesAtual) || MESES_2027[0];
+      const pagos = lista.filter((i) => i.mesesPagamento?.[mesAtual] === "Pago");
+      const pendentes = lista.filter((i) => i.mesesPagamento?.[mesAtual] !== "Pago");
+      const recebido = pagos.reduce((acc, item) => acc + Number(item.valorNumerico || 0), 0);
+
+      const linhas = [
+        `*CONTROLE MENSAL (${mesObj.rotulo}/2027 • Venc. dia 5) — STUDIO DEGAGÉ DANCE*`,
+        `Pagos: ${pagos.length} | Pendentes: ${pendentes.length} | Recebido: ${formatarMoeda(recebido)}`,
+        "",
+        ...lista.map((item) => {
+          const st = item.mesesPagamento?.[mesAtual] === "Pago" ? "PAGO" : "PENDENTE";
+          return `- ${item.nomeAluno} (${item.turma} / ${item.professora}): ${st} (${formatarMoeda(item.valorNumerico)})`;
+        })
+      ].join("\n");
+
+      try {
+        await navigator.clipboard.writeText(linhas);
+        btnCopiarRelatorioMes.textContent = "Resumo copiado!";
+        setTimeout(() => { btnCopiarRelatorioMes.textContent = "Copiar resumo do mês"; }, 2000);
+      } catch {
+        alert(linhas);
+      }
+    });
 
     btnAdicionarManual.addEventListener("click", () => {
       const nomeAluno = prompt("Nome completo do aluno(a):");
       if (!nomeAluno || !nomeAluno.trim()) return;
       const nomeResponsavel = prompt("Nome do responsável:") || "Não informado";
       const whatsappResponsavel = prompt("WhatsApp do responsável:") || "Não informado";
-      const turma = prompt("Turma (ex.: Ballet Clássico — Infantil):") || "A definir";
-      const professora = prompt("Professora (ex.: Profª Bárbara Lobato):") || "A definir pela secretaria";
-      const modalidadeProfessora = prompt("Modalidade (ex.: Ballet Clássico / Contemporâneo):") || "Ballet Clássico";
-      const valorTexto = prompt("Valor da mensalidade em reais (ex.: 120 ou 220):", "120") || "120";
+      const turma = prompt("Turma (Baby Class, Contemporânea, Ballet Infantil, Neoclássico ou Ballet Clássico):", "Ballet Clássico") || "Ballet Clássico";
+      const professora = prompt("Professora (Profª Bárbara Lobato, Profª Rayssa Sagica ou Profª Yasmin Braga):", "Profª Yasmin Braga") || "Profª Yasmin Braga";
+      const valorTexto = prompt("Valor da mensalidade em reais (ex.: 120, 220, 150 ou 270):", "120") || "120";
       const valorNum = parseFloat(valorTexto.replace(",", ".")) || 120;
-      const jaPago = confirm("O pagamento já foi confirmado?");
 
       const registro = {
         id: `reg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
@@ -850,15 +978,13 @@
         dataNascimento: "",
         idadeTexto: "N/I",
         professora: professora.trim(),
-        modalidadeProfessora: modalidadeProfessora.trim(),
+        modalidadeProfessora: turma.trim(),
         turma: turma.trim(),
         qtd: valorNum >= 220 ? 2 : 1,
         vigenciaTexto: "Registro manual",
         valorNumerico: valorNum,
         mensalidadeFormatada: formatarMoeda(valorNum),
-        statusPagamento: jaPago ? "Pago" : "Pendente",
-        dataPagamento: jaPago ? new Date().toLocaleDateString("pt-BR") : "",
-        formaPagamento: jaPago ? "Confirmado" : "",
+        mesesPagamento: criarMapaMesesPadrao("Pendente"),
         observacoes: ""
       };
 
@@ -881,15 +1007,13 @@
         dataNascimento: dataNascInput.value,
         idadeTexto,
         professora: professoraSelect.value,
-        modalidadeProfessora: modalidadeSelect.value,
+        modalidadeProfessora: modalidadeInput.value,
         turma: turmaSelect.value,
         qtd: calc.qtd,
         vigenciaTexto: calc.vigenciaTexto,
         valorNumerico: calc.valor,
         mensalidadeFormatada: formatarMoeda(calc.valor),
-        statusPagamento: "Pendente",
-        dataPagamento: "",
-        formaPagamento: "",
+        mesesPagamento: criarMapaMesesPadrao("Pendente"),
         observacoes: document.getElementById("observacoes").value.trim()
       };
 
@@ -898,12 +1022,11 @@
       salvarInscricoes(atual);
 
       ultimoResumoTexto = [
-        "*PRÉ-INSCRIÇÃO 2027 — STUDIO DEGAGÉ DANCE*",
-        "Início das aulas: Fevereiro de 2027",
+        "*MATRÍCULA / MENSALIDADE 2027 — STUDIO DEGAGÉ DANCE*",
+        "Vencimento mensal: Todo dia 5 (Janeiro a Dezembro)",
         `Aluno(a): ${registro.nomeAluno} | Idade: ${registro.idadeTexto} (Nasc.: ${registro.dataNascimento})`,
         `Professora: ${registro.professora}`,
-        `Modalidade: ${registro.modalidadeProfessora} (${registro.qtd}x)`,
-        `Turma: ${registro.turma}`,
+        `Turma: ${registro.turma} (${registro.qtd}x)`,
         `Responsável: ${registro.nomeResponsavel} | WhatsApp: ${registro.whatsappResponsavel}`,
         `Vigência: ${registro.vigenciaTexto}`,
         `Mensalidade estimada: ${registro.mensalidadeFormatada}`,
