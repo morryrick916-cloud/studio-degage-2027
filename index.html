@@ -303,6 +303,11 @@
       color: #fff;
     }
 
+    .btn-whats {
+      background: #1d7a46;
+      color: #fff;
+    }
+
     .aviso-ok {
       display: none;
       margin-top: 14px;
@@ -312,6 +317,13 @@
       border: 1px solid #9fd3b5;
       color: var(--sucesso);
       font-size: 0.92rem;
+    }
+
+    .acoes-pos-inscricao {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     .painel-secretaria {
@@ -397,7 +409,7 @@
 
     .lista-inscricoes {
       display: grid;
-      gap: 10px;
+      gap: 12px;
       margin-top: 12px;
     }
 
@@ -405,8 +417,17 @@
       background: var(--blush);
       border: 1px solid var(--borda);
       border-radius: 10px;
-      padding: 12px;
+      padding: 14px;
       font-size: 0.9rem;
+    }
+
+    .bloco-extras-aluno {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #fff9fa;
+      border: 1px dashed #cfa9b2;
+      border-radius: 8px;
+      font-size: 0.85rem;
     }
 
     .topo-item {
@@ -521,7 +542,7 @@
           </div>
           <div class="campo">
             <label for="dataNascimento">Data de nascimento do aluno(a) *</label>
-            <input id="dataNascimento" type="date" min="1920-01-01" max="2030-12-31" required />
+            <input id="dataNascimento" type="date" required />
           </div>
           <div class="campo">
             <label for="idadeCalculada">Idade do aluno(a)</label>
@@ -568,8 +589,8 @@
           </div>
 
           <div class="campo">
-            <label for="modalidadeProfessora">Modalidade da 1ª turma *</label>
-            <input id="modalidadeProfessora" type="text" readonly required placeholder="Definida pela 1ª turma" />
+            <label for="modalidadeProfessora">Modalidade da 1ª turma</label>
+            <input id="modalidadeProfessora" type="text" readonly placeholder="Definida pela 1ª turma" />
           </div>
         </div>
 
@@ -634,19 +655,23 @@
           </div>
         </div>
 
-        <button type="submit" class="btn btn-primario">
+        <button type="submit" id="btnEnviarInscricao" class="btn btn-primario">
           Registrar e Preparar Envio para a Profª Bárbara Lobato
         </button>
 
         <div id="avisoSucesso" class="aviso-ok">
-          Pré-inscrição registrada neste aparelho! Se o WhatsApp não abrir automaticamente, use o botão abaixo para copiar o resumo.
-          <button type="button" id="btnCopiarResumo" class="btn btn-secundario">Copiar resumo da inscrição</button>
+          <div id="textoStatusEnvio">Pré-inscrição registrada com sucesso!</div>
+          <div class="acoes-pos-inscricao">
+            <button type="button" id="btnAbrirWhatsUltima" class="btn btn-whats btn-pequeno">Enviar no WhatsApp da Profª</button>
+            <button type="button" id="btnCopiarResumo" class="btn btn-secundario btn-pequeno" style="margin-top:0;">Copiar resumo</button>
+            <button type="button" id="btnBaixarPdfUltima" class="btn btn-primario btn-pequeno">Baixar ficha em PDF</button>
+          </div>
         </div>
       </form>
     </section>
 
     <section id="painelSecretaria" class="card painel-secretaria">
-      <h2>Secretaria — Pagamentos por Turma (Dia 5 • Jan a Dez)</h2>
+      <h2>Secretaria — Mensalidades, Figurinos e Taxa de Bailarina (2027)</h2>
       <div id="areaLoginSecretaria">
         <div class="campo">
           <label for="senhaSecretaria">Senha da secretaria</label>
@@ -675,7 +700,7 @@
           </div>
         </div>
 
-        <h3>Área de Pagamentos por Turma (Clique na turma para ver e cobrar)</h3>
+        <h3>Área de Pagamentos por Turma (Clique na turma para filtrar)</h3>
         <div id="abasTurmas" class="abas-turmas"></div>
         <div id="resumoPorTurma" class="grade-turmas"></div>
 
@@ -749,6 +774,7 @@
     (function () {
       const SENHA_ADMIN = "degage2027";
       const WHATSAPP_BARBARA = "5591988118129";
+      const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbyOYrUSoa-Kc_h_GsBH4Rh1yvcCHs6tRqJLO5ij02e0aGPyQlpnI-NHfrctMVVMuhiO/exec";
       const STORAGE_KEY = "studio_degage_2027_inscricoes";
 
       const MESES_2027 = [
@@ -798,8 +824,12 @@
       const labelModalidades = document.getElementById("labelModalidades");
       const valorMensalidade = document.getElementById("valorMensalidade");
 
+      const btnEnviarInscricao = document.getElementById("btnEnviarInscricao");
       const avisoSucesso = document.getElementById("avisoSucesso");
+      const textoStatusEnvio = document.getElementById("textoStatusEnvio");
+      const btnAbrirWhatsUltima = document.getElementById("btnAbrirWhatsUltima");
       const btnCopiarResumo = document.getElementById("btnCopiarResumo");
+      const btnBaixarPdfUltima = document.getElementById("btnBaixarPdfUltima");
 
       const painelSecretaria = document.getElementById("painelSecretaria");
       const areaLoginSecretaria = document.getElementById("areaLoginSecretaria");
@@ -830,6 +860,7 @@
 
       let turmaSelecionadaAdmin = "todas";
       let ultimoResumoTexto = "";
+      let ultimoRegistroSalvo = null;
       let cliquesSecretos = 0;
 
       function hojeISO() {
@@ -842,8 +873,17 @@
         dataRefInput.value = hojeISO();
       }
 
+      function escaparHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
       function formatarMoeda(valorNum) {
-        return `R$ ${Number(valorNum || 0).toFixed(2).replace(".", ",")}`;
+        return `R$ ${Number(valorNum \vert{}\vert{} 0).toFixed(2).replace(".", ",")}`; }  function formatarTelefoneWhats(tel) { const digitos = String(tel \vert{}\vert{} "").replace(/\D/g, ""); if (!digitos) return ""; if (digitos.startsWith("55") && digitos.length >= 12) return digitos; if (digitos.length === 10 \vert{}\vert{} digitos.length === 11) return `55${digitos}`;
+        return digitos;
       }
 
       function criarMapaMesesPadrao(legadoStatus) {
@@ -930,7 +970,7 @@
           return null;
         }
 
-        idadeCalculadaInput.value = `${idade} ${idade === 1 ? "ano" : "anos"}`;
+        idadeCalculadaInput.value = `${idade}${idade === 1 ? "ano" : "anos"}`;
 
         let sugestao = "";
         if (idade <= 5) {
@@ -1020,7 +1060,13 @@
           valorNumerico: typeof item.valorNumerico === "number" ? item.valorNumerico : 120,
           turmaSecundaria: item.turmaSecundaria || "",
           professoraSecundaria: item.professoraSecundaria || "",
-          mesesPagamento: mesesMesclados
+          mesesPagamento: mesesMesclados,
+          taxaBailarinaStatus: item.taxaBailarinaStatus || "Pendente",
+          taxaBailarinaValor: typeof item.taxaBailarinaValor === "number" ? item.taxaBailarinaValor : 0,
+          figurinoDescricao: item.figurinoDescricao || "",
+          figurinoValor: typeof item.figurinoValor === "number" ? item.figurinoValor : 0,
+          figurinoStatus: item.figurinoStatus || "Pendente",
+          figurinoAnotacoes: item.figurinoAnotacoes || ""
         };
       }
 
@@ -1036,6 +1082,95 @@
       function salvarInscricoes(lista) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
         renderizarInscricoes();
+      }
+
+      async function enviarParaGoogleSheets(registro) {
+        const url = (GOOGLE_SHEETS_URL || "").trim();
+        if (!url) return false;
+        try {
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(registro)
+          });
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function exportarFichaPdf(item) {
+        if (!item) return;
+        const mesesLinhas = MESES_2027.map((m) => {
+          const st = item.mesesPagamento?.[m.chave] === "Pago" ? "Pago" : "Pendente";
+          return `<tr><td style="padding:6px 8px;border:1px solid #d8b8c0;">${m.nome}/2027 (dia 5)</td><td style="padding:6px 8px;border:1px solid #d8b8c0;">${st}</td></tr>`;
+        }).join("");
+
+        const turmasTexto = item.turmaSecundaria
+          ? `${item.turma} (${item.professora}) + ${item.turmaSecundaria} (${item.professoraSecundaria || "A definir"})`
+          : `${item.turma} (${item.professora})`;
+
+        const janela = window.open("", "_blank", "width=820,height=900");
+        if (!janela) {
+          alert("Permita pop-ups no navegador para abrir e salvar a ficha em PDF.");
+          return;
+        }
+
+        janela.document.write(`
+          <!DOCTYPE html>
+          <html lang="pt-BR">
+          <head>
+            <meta charset="UTF-8" />
+            <title>Ficha de Inscrição 2027 — ${escaparHtml(item.nomeAluno)}</title>
+            <style>
+              body { font-family: Arial, sans-serif; color: #231318; margin: 28px; }
+              h1 { color: #4d1222; margin-bottom: 4px; font-size: 22px; }
+              .sub { color: #634850; margin-top: 0; font-size: 13px; }
+              .box { border: 1px solid #d8b8c0; border-radius: 10px; padding: 14px 16px; background: #fdf7f8; margin-bottom: 16px; }
+              .linha { margin: 6px 0; font-size: 14px; }
+              table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+              th { background: #4d1222; color: #fff; text-align: left; padding: 7px 8px; border: 1px solid #4d1222; }
+              .acoes-print { margin-bottom: 16px; }
+              @media print { .acoes-print { display: none; } }
+            </style>
+          </head>
+          <body>
+            <div class="acoes-print">
+              <button onclick="window.print()" style="padding:10px 16px;background:#4d1222;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">
+                Salvar como PDF / Imprimir
+              </button>
+            </div>
+            <h1>Studio Degagé Dance — Ficha de Matrícula 2027</h1>
+            <p class="sub">Vencimento mensal: todo dia 5 (Janeiro a Dezembro) • Registrado em: ${escaparHtml(item.criadoEm || "")}</p>
+
+            <div class="box">
+              <div class="linha"><strong>Aluno(a):</strong> ${escaparHtml(item.nomeAluno)} (${escaparHtml(item.idadeTexto || "N/I")})</div>
+              <div class="linha"><strong>Data de nascimento:</strong> ${escaparHtml(item.dataNascimento || "Não informada")}</div>
+              <div class="linha"><strong>Responsável:</strong> ${escaparHtml(item.nomeResponsavel)} • <strong>WhatsApp:</strong>${escaparHtml(item.whatsappResponsavel)}</div>
+              <div class="linha"><strong>Turma(s) e Professora(s):</strong> ${escaparHtml(turmasTexto)}</div>
+              <div class="linha"><strong>Quantidade de modalidades:</strong> ${escaparHtml(String(item.qtd || 1))}</div>
+              <div class="linha"><strong>Vigência:</strong> ${escaparHtml(item.vigenciaTexto \vert{}\vert{} "")} • <strong>Mensalidade:</strong> ${escaparHtml(item.mensalidadeFormatada || formatarMoeda(item.valorNumerico))}</div>
+              <div class="linha"><strong>Taxa de Bailarina:</strong> ${escaparHtml(item.taxaBailarinaStatus)} (${formatarMoeda(item.taxaBailarinaValor)})</div>
+              <div class="linha"><strong>Figurino:</strong> ${escaparHtml(item.figurinoDescricao \vert{}\vert{} "Não informado")} — ${escaparHtml(item.figurinoStatus)} (${formatarMoeda(item.figurinoValor)})</div>${item.figurinoAnotacoes ? `<div class="linha"><strong>Anotações de Figurino/Taxa:</strong> ${escaparHtml(item.figurinoAnotacoes)}</div>` : ""}
+              ${item.observacoes ? `<div class="linha"><strong>Observações da ficha:</strong> ${escaparHtml(item.observacoes)}</div>` : ""}
+            </div>
+
+            <h3>Controle de Mensalidades 2027 (Vencimento dia 5)</h3>
+            <table>
+              <thead>
+                <tr><th>Mês</th><th>Situação</th></tr>
+              </thead>
+              <tbody>${mesesLinhas}</tbody>
+            </table>
+          </body>
+          </html>
+        `);
+        janela.document.close();
+        janela.focus();
+        setTimeout(() => {
+          try { janela.print(); } catch {}
+        }, 250);
       }
 
       function alunoPertenceATurma(item, nomeTurma) {
@@ -1064,10 +1199,74 @@
         salvarInscricoes(atualizada);
       }
 
+      function editarFigurinoETaxa(id) {
+        const lista = lerInscricoes();
+        const alvo = lista.find((i) => i.id === id);
+        if (!alvo) return;
+
+        const taxaValStr = prompt("Valor da Taxa de Bailarina em R$ (ex.: 50):", String(alvo.taxaBailarinaValor || 0));
+        if (taxaValStr === null) return;
+        const taxaStatus = confirm("A Taxa de Bailarina já está PAGA?\n(OK = Pago | Cancelar = Pendente)") ? "Pago" : "Pendente";
+
+        const figDesc = prompt("Descrição / Nome do Figurino e medidas:", alvo.figurinoDescricao || "");
+        if (figDesc === null) return;
+        const figValStr = prompt("Valor do Figurino em R$ (ex.: 180):", String(alvo.figurinoValor || 0));
+        if (figValStr === null) return;
+        const figStatus = confirm("O Figurino já está PAGO?\n(OK = Pago | Cancelar = Pendente)") ? "Pago" : "Pendente";
+        const figNotas = prompt("Anotações (prova, ajustes, entrega, parcelas):", alvo.figurinoAnotacoes || "");
+        if (figNotas === null) return;
+
+        const atualizada = lista.map((item) => {
+          if (item.id !== id) return item;
+          return {
+            ...item,
+            taxaBailarinaValor: parseFloat(taxaValStr.replace(",", ".")) || 0,
+            taxaBailarinaStatus: taxaStatus,
+            figurinoDescricao: figDesc.trim(),
+            figurinoValor: parseFloat(figValStr.replace(",", ".")) || 0,
+            figurinoStatus: figStatus,
+            figurinoAnotacoes: figNotas.trim()
+          };
+        });
+        salvarInscricoes(atualizada);
+      }
+
+      function avisarResponsavelVencimento(id, modo) {
+        const item = lerInscricoes().find((i) => i.id === id);
+        if (!item) return;
+        const mesAtual = mesReferenciaAdmin.value || "jan";
+        const mesObj = MESES_2027.find((m) => m.chave === mesAtual) || MESES_2027[0];
+        const statusMes = item.mesesPagamento?.[mesAtual] === "Pago" ? "Pago" : "Pendente";
+        const turmasTexto = item.turmaSecundaria
+          ? `${item.turma} e ${item.turmaSecundaria}` : item.turma;  let texto = ""; if (modo === "extras") { texto = [ `Olá, ${item.nomeResponsavel}! Aqui é da secretaria do *Studio Degagé Dance*.`,
+            `Segue o informativo referente ao aluno(a) *${item.nomeAluno}* (${turmasTexto}):`,
+            `• Taxa de Bailarina: *${item.taxaBailarinaStatus}* (${formatarMoeda(item.taxaBailarinaValor)})`, `• Figurino (${item.figurinoDescricao || "Temporada"}): *${item.figurinoStatus}* (${formatarMoeda(item.figurinoValor)})`,
+            item.figurinoAnotacoes ? `• Obs.: ${item.figurinoAnotacoes}` : "", "Qualquer dúvida, estamos à disposição!" ].filter(Boolean).join("\n"); } else { texto = [ `Olá, ${item.nomeResponsavel}! Aqui é da secretaria do *Studio Degagé Dance*.`,
+            `Lembramos que a mensalidade de *${mesObj.nome}/2027* do(a) aluno(a) *${item.nomeAluno}* (${turmasTexto}) tem vencimento todo *dia 5*.`,
+            `• Valor da mensalidade: *${item.mensalidadeFormatada || formatarMoeda(item.valorNumerico)}*`,
+            `• Situação atual (${mesObj.rotulo}): *${statusMes}*`,
+            "Caso já tenha efetuado o pagamento, por favor desconsidere este aviso ou envie o comprovante por aqui."
+          ].join("\n");
+        }
+
+        const telLimpo = formatarTelefoneWhats(item.whatsappResponsavel);
+        if (telLimpo) {
+          window.open(`https://wa.me/${telLimpo}?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
+        } else {
+          navigator.clipboard?.writeText(texto);
+          alert("Telefone do responsável sem DDD/número completo. A mensagem foi copiada para você colar no WhatsApp:\n\n" + texto);
+        }
+      }
+
       function removerRegistro(id) {
         if (!confirm("Deseja remover este registro de aluno?")) return;
         const filtrada = lerInscricoes().filter((item) => item.id !== id);
         salvarInscricoes(filtrada);
+      }
+
+      function baixarFichaPorId(id) {
+        const encontrado = lerInscricoes().find((item) => item.id === id);
+        if (encontrado) exportarFichaPdf(encontrado);
       }
 
       function selecionarTurmaAdmin(nomeTurma) {
@@ -1150,7 +1349,7 @@
         const visiveis = baseTurma.filter((item) => {
           const statusNoMes = item.mesesPagamento?.[mesAtual] === "Pago" ? "Pago" : "Pendente";
           const bateStatus = filtroStatus === "todos" || statusNoMes === filtroStatus;
-          const textoAlvo = `${item.nomeAluno || ""} ${item.nomeResponsavel || ""} ${item.turma || ""} ${item.turmaSecundaria || ""} ${item.professora || ""} ${item.professoraSecundaria || ""}`.toLowerCase();
+          const textoAlvo = `${item.nomeAluno \vert{}\vert{} ""} ${item.nomeResponsavel || ""} ${item.turma \vert{}\vert{} ""} ${item.turmaSecundaria || ""} ${item.professora \vert{}\vert{} ""} ${item.professoraSecundaria || ""}`.toLowerCase();
           const bateBusca = !termoBusca || textoAlvo.includes(termoBusca);
           return bateStatus && bateBusca;
         });
@@ -1182,7 +1381,7 @@
                   data-mes="${m.chave}"
                   title="${m.rotulo}/2027 (venc. dia 5): ${st}"
                 >
-                  ${m.rotulo}: ${st === "Pago" ? "Pago" : "Pend."}
+                  ${m.rotulo}:${st === "Pago" ? "Pago" : "Pend."}
                 </button>
               `;
             }).join("");
@@ -1190,303 +1389,4 @@
             return `
               <div class="item-inscricao">
                 <div class="topo-item">
-                  <strong>${item.nomeAluno} (${item.idadeTexto || "Idade n/i"})</strong>
-                  <span class="badge ${ehPagoMes ? "badge-pago" : "badge-pendente"}">
-                    ${mesObj.rotulo} (dia 5): ${statusNoMes}
-                  </span>
-                </div>
-                <div><strong>Turma(s) / Prof.:</strong> ${turmasDescricao} (${item.qtd}x)</div>
-                <div><strong>Responsável:</strong> ${item.nomeResponsavel} — ${item.whatsappResponsavel}</div>
-                <div><strong>Mensalidade:</strong> ${item.mensalidadeFormatada || formatarMoeda(item.valorNumerico)} • Vencimento todo dia 5</div>
-
-                <div class="grade-meses">${botoesMesesHtml}</div>
-
-                <div class="acoes-item">
-                  <button
-                    type="button"
-                    class="btn btn-pequeno ${ehPagoMes ? "btn-pendente" : "btn-pago"}"
-                    data-acao="mes"
-                    data-id="${item.id}"
-                    data-mes="${mesAtual}"
-                  >
-                    ${ehPagoMes ? `Marcar ${mesObj.rotulo} como Pendente` : `Marcar ${mesObj.rotulo} como Pago`}
-                  </button>
-                  <button
-                    type="button"
-                    class="btn btn-secundario btn-pequeno"
-                    style="margin-top:0;"
-                    data-acao="excluir"
-                    data-id="${item.id}"
-                  >
-                    Excluir
-                  </button>
-                </div>
-              </div>
-            `;
-          })
-          .join("");
-
-        listaInscricoes.querySelectorAll("[data-acao='mes']").forEach((btn) => {
-          btn.addEventListener("click", () => alternarMesAluno(btn.getAttribute("data-id"), btn.getAttribute("data-mes")));
-        });
-
-        listaInscricoes.querySelectorAll("[data-acao='excluir']").forEach((btn) => {
-          btn.addEventListener("click", () => removerRegistro(btn.getAttribute("data-id")));
-        });
-      }
-
-      btnMarcarTurmaMesPago.addEventListener("click", () => {
-        const mesAtual = mesReferenciaAdmin.value || "jan";
-        const mesObj = MESES_2027.find((m) => m.chave === mesAtual) || MESES_2027[0];
-        const alvoTexto = turmaSelecionadaAdmin === "todas" ? "todas as turmas" : `a turma ${turmaSelecionadaAdmin}`;
-        if (!confirm(`Marcar ${mesObj.nome}/2027 (venc. dia 5) como PAGO para os alunos de ${alvoTexto}?`)) return;
-
-        const lista = lerInscricoes();
-        const atualizada = lista.map((item) => {
-          if (!alunoPertenceATurma(item, turmaSelecionadaAdmin)) return item;
-          return {
-            ...item,
-            mesesPagamento: {
-              ...criarMapaMesesPadrao(),
-              ...(item.mesesPagamento || {}),
-              [mesAtual]: "Pago"
-            }
-          };
-        });
-        salvarInscricoes(atualizada);
-      });
-
-      mesReferenciaAdmin.addEventListener("change", renderizarInscricoes);
-      filtroStatusPagamento.addEventListener("change", renderizarInscricoes);
-      buscaAlunoAdmin.addEventListener("input", renderizarInscricoes);
-
-      btnCopiarRelatorioMes.addEventListener("click", async () => {
-        const lista = lerInscricoes();
-        const mesAtual = mesReferenciaAdmin.value || "jan";
-        const mesObj = MESES_2027.find((m) => m.chave === mesAtual) || MESES_2027[0];
-
-        const escopo = lista.filter((i) => alunoPertenceATurma(i, turmaSelecionadaAdmin));
-
-        const pagos = escopo.filter((i) => i.mesesPagamento?.[mesAtual] === "Pago");
-        const pendentes = escopo.filter((i) => i.mesesPagamento?.[mesAtual] !== "Pago");
-        const recebido = pagos.reduce((acc, item) => acc + Number(item.valorNumerico || 0), 0);
-
-        const linhas = [
-          `*CONTROLE POR TURMA (${turmaSelecionadaAdmin === "todas" ? "Todas as turmas" : turmaSelecionadaAdmin} • ${mesObj.rotulo}/2027 • Venc. dia 5) — STUDIO DEGAGÉ DANCE*`,
-          `Pagos: ${pagos.length} | Pendentes: ${pendentes.length} | Recebido: ${formatarMoeda(recebido)}`,
-          "",
-          ...escopo.map((item) => {
-            const st = item.mesesPagamento?.[mesAtual] === "Pago" ? "PAGO" : "PENDENTE";
-            const descT = item.turmaSecundaria
-              ? `${item.turma} + ${item.turmaSecundaria}`
-              : item.turma;
-            return `- ${item.nomeAluno} (${descT}): ${st} (${formatarMoeda(item.valorNumerico)})`;
-          })
-        ].join("\n");
-
-        try {
-          await navigator.clipboard.writeText(linhas);
-          btnCopiarRelatorioMes.textContent = "Resumo copiado!";
-          setTimeout(() => { btnCopiarRelatorioMes.textContent = "Copiar resumo da turma/mês"; }, 2000);
-        } catch {
-          alert(linhas);
-        }
-      });
-
-      btnExportarBackup.addEventListener("click", () => {
-        const dados = lerInscricoes();
-        const blob = new Blob([JSON.stringify(dados, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `backup-studio-degage-2027-${hojeISO()}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-      });
-
-      btnImportarBackup.addEventListener("click", () => {
-        inputArquivoBackup.click();
-      });
-
-      inputArquivoBackup.addEventListener("change", async (e) => {
-        const arquivo = e.target.files?.[0];
-        if (!arquivo) return;
-        try {
-          const texto = await arquivo.text();
-          const importados = JSON.parse(texto);
-          if (!Array.isArray(importados)) {
-            alert("Arquivo de backup inválido.");
-            return;
-          }
-          const normalizados = importados.map(normalizarRegistro);
-          salvarInscricoes(normalizados);
-          alert(`Backup importado com sucesso (${normalizados.length} registro(s)).`);
-        } catch {
-          alert("Não foi possível ler o arquivo JSON.");
-        } finally {
-          e.target.value = "";
-        }
-      });
-
-      btnAdicionarManual.addEventListener("click", () => {
-        const nomeAluno = prompt("Nome completo do aluno(a):");
-        if (!nomeAluno || !nomeAluno.trim()) return;
-        const nomeResponsavel = prompt("Nome do responsável:") || "Não informado";
-        const whatsappResponsavel = prompt("WhatsApp do responsável:") || "Não informado";
-        const turma = prompt("1ª Turma (Baby Class, Contemporânea, Ballet Infantil, Neoclássico ou Ballet Clássico):", "Ballet Clássico") || "Ballet Clássico";
-        const professora = prompt("Professora da 1ª turma (Profª Bárbara Lobato, Profª Rayssa Sagica ou Profª Yasmin Braga):", "Profª Yasmin Braga") || "Profª Yasmin Braga";
-        const turmaSecundaria = prompt("2ª Turma (deixe em branco se for apenas 1 modalidade):", "") || "";
-        const professoraSecundaria = turmaSecundaria
-          ? (prompt("Professora da 2ª turma:", "Profª Bárbara Lobato") || "Profª Bárbara Lobato")
-          : "";
-        const qtd = turmaSecundaria ? 2 : 1;
-        const valorPadrao = qtd === 2 ? "220" : "120";
-        const valorTexto = prompt("Valor da mensalidade em reais (ex.: 120, 220, 150 ou 270):", valorPadrao) || valorPadrao;
-        const valorNum = parseFloat(valorTexto.replace(",", ".")) || (qtd === 2 ? 220 : 120);
-
-        const registro = {
-          id: `reg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          criadoEm: new Date().toLocaleString("pt-BR"),
-          nomeResponsavel: nomeResponsavel.trim(),
-          whatsappResponsavel: whatsappResponsavel.trim(),
-          nomeAluno: nomeAluno.trim(),
-          dataNascimento: "",
-          idadeTexto: "N/I",
-          professora: professora.trim(),
-          modalidadeProfessora: turma.trim(),
-          turma: turma.trim(),
-          turmaSecundaria: turmaSecundaria.trim(),
-          professoraSecundaria: professoraSecundaria.trim(),
-          qtd,
-          vigenciaTexto: "Registro manual",
-          valorNumerico: valorNum,
-          mensalidadeFormatada: formatarMoeda(valorNum),
-          mesesPagamento: criarMapaMesesPadrao("Pendente"),
-          observacoes: ""
-        };
-
-        const atual = lerInscricoes();
-        atual.push(registro);
-        salvarInscricoes(atual);
-      });
-
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const calc = calcularValor();
-        const idadeTexto = calc.idade !== null ? `${calc.idade} anos` : "Não informada";
-
-        if (calc.qtd === 2 && turmaSelect.value && turmaSecundariaSelect.value && turmaSelect.value === turmaSecundariaSelect.value) {
-          if (!confirm("Você selecionou a mesma turma nas duas opções. Deseja continuar mesmo assim?")) {
-            return;
-          }
-        }
-
-        const registro = {
-          id: `reg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          criadoEm: new Date().toLocaleString("pt-BR"),
-          nomeResponsavel: document.getElementById("nomeResponsavel").value.trim(),
-          whatsappResponsavel: document.getElementById("whatsappResponsavel").value.trim(),
-          nomeAluno: nomeAlunoInput.value.trim(),
-          dataNascimento: dataNascInput.value,
-          idadeTexto,
-          professora: professoraSelect.value,
-          modalidadeProfessora: modalidadeInput.value,
-          turma: turmaSelect.value,
-          turmaSecundaria: calc.qtd === 2 ? turmaSecundariaSelect.value : "",
-          professoraSecundaria: calc.qtd === 2 ? professoraSecundariaSelect.value : "",
-          qtd: calc.qtd,
-          vigenciaTexto: calc.vigenciaTexto,
-          valorNumerico: calc.valor,
-          mensalidadeFormatada: formatarMoeda(calc.valor),
-          mesesPagamento: criarMapaMesesPadrao("Pendente"),
-          observacoes: document.getElementById("observacoes").value.trim()
-        };
-
-        const atual = lerInscricoes();
-        atual.push(registro);
-        salvarInscricoes(atual);
-
-        const linhasTurmas = calc.qtd === 2
-          ? [
-              `1ª Turma: ${registro.turma} (${registro.professora})`,
-              `2ª Turma: ${registro.turmaSecundaria} (${registro.professoraSecundaria})`
-            ]
-          : [`Turma: ${registro.turma} (${registro.professora})`];
-
-        ultimoResumoTexto = [
-          "*MATRÍCULA / MENSALIDADE 2027 — STUDIO DEGAGÉ DANCE*",
-          "Vencimento mensal: Todo dia 5 (Janeiro a Dezembro)",
-          `Aluno(a): ${registro.nomeAluno} | Idade: ${registro.idadeTexto} (Nasc.: ${registro.dataNascimento})`,
-          `Quantidade: ${registro.qtd} ${registro.qtd === 2 ? "modalidades" : "modalidade"}`,
-          ...linhasTurmas,
-          `Responsável: ${registro.nomeResponsavel} | WhatsApp: ${registro.whatsappResponsavel}`,
-          `Vigência: ${registro.vigenciaTexto}`,
-          `Mensalidade estimada: ${registro.mensalidadeFormatada}`,
-          registro.observacoes ? `Observações: ${registro.observacoes}` : ""
-        ].filter(Boolean).join("\n");
-
-        avisoSucesso.style.display = "block";
-
-        const numeroLimpo = (WHATSAPP_BARBARA || "").replace(/\D/g, "");
-        if (numeroLimpo) {
-          const urlWhats = `https://wa.me/${numeroLimpo}?text=${encodeURIComponent(ultimoResumoTexto)}`;
-          window.open(urlWhats, "_blank", "noopener,noreferrer");
-        }
-      });
-
-      btnCopiarResumo.addEventListener("click", async () => {
-        if (!ultimoResumoTexto) return;
-        try {
-          await navigator.clipboard.writeText(ultimoResumoTexto);
-          btnCopiarResumo.textContent = "Resumo copiado!";
-          setTimeout(() => { btnCopiarResumo.textContent = "Copiar resumo da inscrição"; }, 2000);
-        } catch {
-          alert(ultimoResumoTexto);
-        }
-      });
-
-      function abrirPainelSecretaria() {
-        painelSecretaria.classList.add("visivel");
-        painelSecretaria.scrollIntoView({ behavior: "smooth" });
-      }
-
-      function acionarGestoSecreto() {
-        cliquesSecretos += 1;
-        if (cliquesSecretos >= 5) {
-          cliquesSecretos = 0;
-          abrirPainelSecretaria();
-        }
-      }
-
-      document.getElementById("brasao").addEventListener("click", acionarGestoSecreto);
-      document.getElementById("tituloEstudio").addEventListener("click", acionarGestoSecreto);
-
-      function verificarHashOuParamAdmin() {
-        const params = new URLSearchParams(window.location.search);
-        if (params.get("admin") === "1" || window.location.hash === "#secretaria") {
-          abrirPainelSecretaria();
-        }
-      }
-
-      verificarHashOuParamAdmin();
-      window.addEventListener("hashchange", verificarHashOuParamAdmin);
-
-      btnEntrarSecretaria.addEventListener("click", () => {
-        if (senhaInput.value === SENHA_ADMIN) {
-          areaLoginSecretaria.style.display = "none";
-          conteudoSecretaria.style.display = "block";
-          renderizarInscricoes();
-        } else {
-          alert("Senha incorreta.");
-        }
-      });
-
-      btnLimparInscricoes.addEventListener("click", () => {
-        if (confirm("Deseja apagar todos os registros salvos neste aparelho?")) {
-          salvarInscricoes([]);
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+                  <strong>${escaparHtml(item.nomeAluno)}
